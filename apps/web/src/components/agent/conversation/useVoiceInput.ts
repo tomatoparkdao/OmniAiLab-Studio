@@ -191,7 +191,7 @@ export default function useVoiceInput(options: {
             "not-allowed": translate("麦克风权限未获允许，请在浏览器或系统设置中开启"),
             "service-not-allowed": translate("当前浏览器或 WebView 未允许使用语音识别服务，暂时无法进行语音输入。"),
             "audio-capture": translate("无法使用麦克风，请检查设备连接和占用情况"),
-            "no-speech": translate("未检测到语音，请长按后说话"),
+            "no-speech": translate("未检测到语音，请点击麦克风后再说一次"),
             "network": translate("浏览器内置语音服务连接失败（network），请检查网络是否能访问该服务。"),
             "language-not-supported": translate("当前语音识别服务不支持中文"),
           };

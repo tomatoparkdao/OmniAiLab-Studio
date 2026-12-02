@@ -116,7 +116,7 @@ const sendTitle = computed(() => running.value ? "排队发送，本轮完成后
 const placeholder = computed(() => {
   if (running.value) return translate("输入文字，Enter 排队，Ctrl/Cmd + Enter 引导…");
   if (props.commandsEnabled && props.planActive) return translate("描述任务以生成计划…");
-  return voiceSupported ? translate("输入消息，长按语音输入，@ 提及节点输出或全局素材…") : translate("输入消息，@ 提及节点输出或全局素材…");
+  return voiceSupported ? translate("输入消息，点击语音输入，@ 提及节点输出或全局素材…") : translate("输入消息，@ 提及节点输出或全局素材…");
 });
 const { voiceSupported, voiceState, voiceText, voiceActive, voiceBusy, voiceButtonLabel, voiceLevel, armVoiceInput, toggleVoiceInput, clearVoicePress, cancelVoiceInput } = useVoiceInput({
   getSender: () => sender,
