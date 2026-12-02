@@ -44,7 +44,7 @@
       <el-button text circle :disabled="locked || running" aria-label="添加附件" :title="running ? '生成期间仅支持发送文字' : '添加附件'" @click="attachmentInput?.click()"><icon-paperclip :size="16" /></el-button>
       <mentionMenu ref="mentionMenuRef" :directory="directory" :active="active" :disabled="locked || running || !directory" :query="mentionQuery" :editor="senderElement" :currentCanvasId="createCanvasContext?.()?.id" @open="captureMentionPosition" @select="insertMentions" @dismiss="mentionQuery = undefined" />
       <skillMenu ref="skillMenuRef" :directory="directory" :active="active" :disabled="locked || !directory || (running && (!commandsEnabled || !!editingId || multiTenantEnabled))" :commandsEnabled="commandsEnabled && !editingId" :running="running" :query="skillQuery" :editor="senderElement" @select="insertCommand" @dismiss="skillQuery = undefined" />
-      <el-button class="voiceButton" :class="{ voiceActive }" text circle :disabled="!voiceSupported || (!voiceActive && locked)" :aria-label="voiceButtonLabel" :aria-pressed="voiceActive" :title="voiceButtonLabel" @click="toggleVoiceInput"><icon-microphone :size="18" /></el-button>
+      <el-button class="voiceButton" :class="{ voiceActive: voiceBusy }" text circle :disabled="!voiceSupported || (!voiceBusy && (locked || !active))" :aria-label="voiceButtonLabel" :aria-pressed="voiceBusy" :title="voiceButtonLabel" @click="toggleVoiceInput"><icon-microphone :size="18" /></el-button>
       <contextUsagePopover v-model:visible="contextMenuVisible" :usage="contextUsage" :stats="stats" :contextWindow="contextWindow" :disabled="voiceActive" />
       <el-button v-if="running" class="stopButton" text circle :disabled="stopping" aria-label="停止生成" title="停止生成" @click="emit('stop')"><icon-player-stop-filled :size="14" /></el-button>
       <el-button class="sendButton" type="primary" circle :disabled="locked || pendingPastes > 0 || (running && !!editingId)" :aria-label="sendLabel" :title="sendTitle" @click="submitDraft()"><icon-arrow-up :size="16" /></el-button>
@@ -110,7 +110,7 @@ const senderMaxHeight = ref(Math.max(44, window.innerHeight / 2));
 let senderResize: { pointerId: number; y: number; height: number } | undefined;
 const contextMenuVisible = ref(false);
 const running = computed(() => props.busy || props.remoteRunning);
-const locked = computed(() => props.disabled || props.submitting || props.stopping || props.deletingId !== undefined || restoringAttachment.value || (voiceActive.value && !voicePending.value));
+const locked = computed(() => props.disabled || props.submitting || props.stopping || props.deletingId !== undefined || restoringAttachment.value || voiceActive.value);
 const sendLabel = computed(() => running.value ? "排队发送" : editingId.value ? "重发消息" : "发送消息");
 const sendTitle = computed(() => running.value ? "排队发送，本轮完成后处理（Enter）；Ctrl/Cmd + Enter 引导当前任务" : `${sendLabel.value}（Enter）`);
 const placeholder = computed(() => {
@@ -118,7 +118,7 @@ const placeholder = computed(() => {
   if (props.commandsEnabled && props.planActive) return translate("描述任务以生成计划…");
   return voiceSupported ? translate("输入消息，长按语音输入，@ 提及节点输出或全局素材…") : translate("输入消息，@ 提及节点输出或全局素材…");
 });
-const { voiceSupported, voiceState, voiceText, voiceActive, voicePending, voiceButtonLabel, voiceLevel, armVoiceInput, startVoiceInput, clearVoicePress, cancelVoiceInput } = useVoiceInput({
+const { voiceSupported, voiceState, voiceText, voiceActive, voiceBusy, voiceButtonLabel, voiceLevel, armVoiceInput, toggleVoiceInput, clearVoicePress, cancelVoiceInput } = useVoiceInput({
   getSender: () => sender,
   active: () => props.active,
   disabled: () => props.disabled,
@@ -130,11 +130,6 @@ const { voiceSupported, voiceState, voiceText, voiceActive, voicePending, voiceB
   },
 });
 const voiceBars = computed(() => [0.35, 0.65, 0.85, 1, 0.85, 0.65, 0.35].map(weight => voiceLevel.value * weight));
-// 麦克风按钮是切换键：识别中或收尾中点击＝取消当前这段，否则＝开始（或接管）一段新的识别。
-function toggleVoiceInput() {
-  if (voiceActive.value) cancelVoiceInput();
-  else startVoiceInput();
-}
 watch(voiceActive, value => { recording.value = value; }, { flush: "sync" });
 watch([locale, placeholder], () => {
   if (!sender) return;

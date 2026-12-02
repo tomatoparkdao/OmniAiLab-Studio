@@ -15,12 +15,18 @@ export default function useVoiceInput(options: {
   const voiceState = ref<BrowserAsrState>("idle");
   const voiceText = ref("");
   const voiceLevel = ref(0);
-  const voiceActive = computed(() => voiceState.value !== "idle" || voicePending);
-  const voiceButtonLabel = computed(() => !voiceSupported ? "当前浏览器不支持原生语音识别" : voiceActive.value ? "取消语音输入" : "长按输入框语音输入，也可点击开始");
+  // 语音会话是否进行中：从点击麦克风开始，一直到文字写进输入框为止。
+  // 这期间麦克风按钮必须保持可点（再点一次＝结束并回填），不能被 locked 禁用。
+  const voiceSession = ref(false);
+  const voiceBusy = computed(() => voiceSession.value || voiceState.value !== "idle");
+  // 提示条只在真正有识别状态时出现，回填收尾阶段不再盖住输入框。
+  const voiceActive = computed(() => voiceSession.value);
+  const voiceButtonLabel = computed(() => !voiceSupported
+    ? "当前浏览器不支持原生语音识别"
+    : voiceBusy.value ? "结束语音输入，把识别结果写入输入框" : "点击开始语音输入，再次点击结束并写入输入框");
   let voiceAsr: ReturnType<typeof createBrowserAsr> | undefined;
   let voicePress: { pointerId: number; x: number; y: number; timer: number } | undefined;
   let voiceFinalText = "";
-  let voicePending = false;
   let meterRun = 0;
   let meterFrame = 0;
   let meterStream: MediaStream | undefined;
@@ -89,10 +95,17 @@ export default function useVoiceInput(options: {
     voicePress = undefined;
   }
 
+  // 点按（无按住说话）后补一次开始：长按路径已在 startVoiceInput 里起过识别，这里自动跳过。
+  function clickStartVoice() {
+    if (!voiceBusy.value) startVoiceInput();
+  }
+
   function armVoiceInput(event: PointerEvent) {
     if (event.button !== 0 || !event.isPrimary || options.locked() || !options.active() || options.getSender()?.chatEditor.isComposition ||
       (event.target instanceof Element && event.target.closest("[data-agent-mention]"))) return;
     clearVoicePress();
+    // 按下不立即开麦：先挂按住计时器，长按 450ms 才进入按住说话模式。
+    // 若用户在计时器触发前松手，pointerup 会把这次按下当作“点一下”处理。
     voicePress = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, timer: window.setTimeout(startVoiceInput, 450) };
   }
 
@@ -112,18 +125,32 @@ export default function useVoiceInput(options: {
   }
 
   function releaseVoicePress(event: PointerEvent) {
-    if (voicePress?.pointerId === event.pointerId) stopVoiceInput();
+    if (voicePress?.pointerId !== event.pointerId) return;
+    window.clearTimeout(voicePress.timer);
+    voicePress = undefined;
+    // 长按还没生效就松手＝普通点按，按“点一下开始”处理，不能直接结束。
+    if (!voiceBusy.value) {
+      clickStartVoice();
+      return;
+    }
+    stopVoiceInput();
+  }
+
+  // 麦克风按钮的唯一入口。语义固定为：点一下开始 → 再点一下结束并把文字写进输入框。
+  function toggleVoiceInput() {
+    if (voiceBusy.value) stopVoiceInput();
+    else startVoiceInput();
   }
 
   function cancelVoiceInput(event?: Event) {
     if (event instanceof KeyboardEvent && event.key !== "Escape") return;
     if (event?.type === "visibilitychange" && !document.hidden) return;
-    if (event instanceof KeyboardEvent && voiceActive.value) event.preventDefault();
+    if (event instanceof KeyboardEvent && voiceBusy.value) event.preventDefault();
     clearVoicePress();
     stopVoiceMeter();
     const asr = voiceAsr;
     voiceAsr = undefined;
-    voicePending = false;
+    voiceSession.value = false;
     voiceState.value = "idle";
     voiceText.value = "";
     voiceFinalText = "";
@@ -136,25 +163,12 @@ export default function useVoiceInput(options: {
 
   function startVoiceInput() {
     const instance = options.getSender();
-    if (!instance || options.locked() || !options.active() || instance.chatEditor.isComposition) return;
+    // 不能看 options.locked()：锁定条件里含 voiceActive，等于自己把自己挡住，第二次点就再也起不来。
+    if (!instance || !options.active() || options.disabled() || instance.chatEditor.isComposition || voiceBusy.value) return;
     if (!voiceSupported) {
       clearVoicePress();
       ElMessage.warning("当前浏览器或 WebView 不支持原生语音识别，无法使用语音输入，请改用文字输入。");
       return;
-    }
-    // 上一段识别还在收尾（stopping）时再点语音：直接接管，避免旧回调把刚回填的文字又清掉。
-    const previous = voiceAsr;
-    if (previous) {
-      voiceAsr = undefined;
-      voiceState.value = "idle";
-      voiceText.value = "";
-      voiceFinalText = "";
-      stopVoiceMeter();
-      try {
-        previous.destroy();
-      } catch (error) {
-        console.warn("关闭上一次语音识别失败", error);
-      }
     }
     try {
       const asr = createBrowserAsr({
@@ -186,7 +200,7 @@ export default function useVoiceInput(options: {
         },
       });
       voiceAsr = asr;
-      voicePending = false;
+      voiceSession.value = true;
       voiceText.value = "";
       voiceFinalText = "";
       options.onStart();
@@ -200,20 +214,24 @@ export default function useVoiceInput(options: {
 
   async function finishVoiceInput(asr: ReturnType<typeof createBrowserAsr>, instance: xSender) {
     const text = voiceFinalText;
-    const reply = text.trim().length > 0;
-    voicePending = true;
+    // 用户点击“结束”后，最后一次临时结果可能还没转成 final，退回用界面上看到的完整文本。
+    const spoken = (text || voiceText.value).trim();
     stopVoiceMeter();
     clearVoicePress();
-    // 结束说话后必须立刻把输入框解锁回可编辑并抢回焦点：x-sender 只依据选区所在节点
-    // 决定写入目标（markCursorWrite/markLastType），拿不到焦点时 setText 会静默丢弃文字。
-    instance.enable();
     voiceState.value = "stopping";
     try {
       asr.destroy();
-      if (!reply || options.getSender() !== instance || !options.active() || options.disabled()) return;
+      if (!spoken) {
+        ElMessage.warning("没有识别到语音内容，请再点一次麦克风重新说。");
+        return;
+      }
+      if (options.getSender() !== instance || !options.active() || options.disabled()) return;
+      // 回填前必须把编辑器解锁回可编辑并确保焦点在正文里：x-sender 的写入目标来自选区，
+      // contenteditable=false 时选区为空，setText 会静默丢弃。
+      instance.enable();
       if (!instance.chatElement.richText.contains(window.getSelection()?.focusNode ?? null)) instance.focus("last");
       const model = instance.getModel();
-      const node = { type: "Write" as const, text };
+      const node = { type: "Write" as const, text: spoken };
       if (model.length <= 1) model[0] = [node, ...model[0]];
       else model.push([node]);
       await instance.reset({ clearHistory: false, chatNode: model });
@@ -223,9 +241,9 @@ export default function useVoiceInput(options: {
     } finally {
       if (voiceAsr === asr) {
         voiceAsr = undefined;
+        voiceSession.value = false;
         voiceText.value = "";
         voiceFinalText = "";
-        voicePending = false;
         voiceState.value = "idle";
       }
     }
@@ -250,5 +268,5 @@ export default function useVoiceInput(options: {
     document.removeEventListener("visibilitychange", cancelVoiceInput);
   });
 
-  return { voiceSupported, voiceState, voiceText, voiceActive, voicePending, voiceButtonLabel, voiceLevel, armVoiceInput, startVoiceInput, stopVoiceInput, clearVoicePress, cancelVoiceInput };
+  return { voiceSupported, voiceState, voiceText, voiceActive, voiceBusy, voiceButtonLabel, voiceLevel, armVoiceInput, toggleVoiceInput, startVoiceInput, stopVoiceInput, clearVoicePress, cancelVoiceInput };
 }
