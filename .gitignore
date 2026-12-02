@@ -55,3 +55,6 @@ latest-linux.yml
 /apps/desktop/build/
 /packages/startup/assets/
 !packages/startup/assets/**/*.json
+
+# 本地临时构建工具与下载缓存（不参与版本控制）
+/_tools/
