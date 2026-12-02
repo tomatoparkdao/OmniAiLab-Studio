@@ -95,9 +95,9 @@ data/
 - 管理后台位于独立包 `packages/multiTenant/adminWeb`，使用 Vue Router 提供总览、用户管理，并将业务导航分为“模型服务”（供应商管理、模型路由、价格配置）与“平台设置”（系统配置、数据源映射）。平台专用云凭据放在供应商管理，路由绑定与价格各在所属页面维护；路由与组件仍留在后台包，继续复用已有认证、启停及创作入口，不在宿主复制第二套后台业务。
 - Windows SDK 将 Ctrl 刷新误判为新窗口时，仅保留后台根、`/multiTenant/overview`、`/multiTenant/configuration`、`/multiTenant/users`、`/multiTenant/sourceMapping`、`/multiTenant/models`、`/multiTenant/providers` 与 `/multiTenant/prices` 的合法 hash，重新构造宿主 URL 并保留 `host=1` 握手标记；其他目标回到后台根，不能退回创作主页。新增后台页时同步调整此白名单。
 - 总览和配置只展示真实可得的服务状态、访问端口及创作入口等信息，配置操作使用已有启停接口。本轮已明确授权下方普通账号管理范围，不能继续用旧“未授权用户 CRUD”限制阻断；该授权不包括虚构统计、组织租户 CRUD、成员角色管理、订阅收费、可编辑数据库连接或其他新后端。
-- 复用现有 Toonflow Logo 与语义主题变量，支持窄屏导航、深浅主题和长译文；不能因后台改版改变原有认证、主窗生命周期、`10888` 网关或账号隔离边界。管理会话通过 HttpOnly Cookie 恢复，当前进程退出后失效；主窗口重载无需重复登录。管理令牌不放进 URL、宿主设置或浏览器持久缓存，也不在窗口间传递管理令牌。
+- 复用现有 Omniflow Logo 与语义主题变量，支持窄屏导航、深浅主题和长译文；不能因后台改版改变原有认证、主窗生命周期、`10888` 网关或账号隔离边界。管理会话通过 HttpOnly Cookie 恢复，当前进程退出后失效；主窗口重载无需重复登录。管理令牌不放进 URL、宿主设置或浏览器持久缓存，也不在窗口间传递管理令牌。
 - 宿主创作端和后台统一复用 `apps/web/src/lib/appearance.ts` 应用主题，不分别维护主题、主色、字号和圆角逻辑。后台从已鉴权的状态接口取得超管身份及主题、语言、主色、字号、圆角等 UI 白名单；不能为同步外观而读取或回传完整主机设置、供应商凭据或其他秘密。
-- 原生主机身份必须由本次启动的随机 secret 证明。主窗口 preload 通过 `/api/multiTenant/hostSession` 换取主机 HttpOnly Cookie；打开创作 Web 时，普通 Web 窗口通过 `/api/multiTenant/user/host` 证明同一 secret 后，以超管身份访问旧设置与项目。前端初始化等待 `window.toonflowHostReady`，不向页面暴露 secret，不将其写入 URL、磁盘或持久设置，不把主机管理 Cookie 当作公开创作入口的授权。
+- 原生主机身份必须由本次启动的随机 secret 证明。主窗口 preload 通过 `/api/multiTenant/hostSession` 换取主机 HttpOnly Cookie；打开创作 Web 时，普通 Web 窗口通过 `/api/multiTenant/user/host` 证明同一 secret 后，以超管身份访问旧设置与项目。前端初始化等待 `window.omniflowHostReady`，不向页面暴露 secret，不将其写入 URL、磁盘或持久设置，不把主机管理 Cookie 当作公开创作入口的授权。
 - 原生打开的创作窗口保持普通 Web 能力，不授予 RPC；只在明确的本机 `10888` 创作入口执行原生身份兑换。普通浏览器手工访问 `10888` 必须登录，不能依据 loopback、Host、自报标记或客户端提供的账号 ID 自动授予超管身份。
 - 创作窗口仅首次成功兑换原生身份时自动登录，后续重载使用 Cookie；显式退出后应返回登录页，不能因 preload 再次执行而自动重登。只用窗口会话中的非敏感标记记录已兑换状态，存储受限时不阻断首次登录，也不改存 secret 或令牌；主窗口的主机身份握手不受创作账号退出影响。
 - 兼容首阶段仅设置密码的旧认证表：通过显式配置或登录入口幂等增加账号列，旧账号使用 `admin`，保留原密码和会话；普通状态读取不隐式修改结构，不重置或删除旧表与记录。
@@ -132,7 +132,7 @@ data/
 
 ## 业务数据源映射与模型接入边界
 
-- 后台 `/multiTenant/sourceMapping` 仅显示供应商来源、插件和社区三项其他业务草稿，不提供模型草稿开关；模型配置统一进入真实模型路由。SQL 契约仍保留 `models`、`providers`、`plugins`、`community` 四字段以兼容旧记录，保存时保留旧 `models` 字段，不将它用于实际模型分派；目标仍只允许 `backend`／`toonflowCloud`，旧缺省四项云端。这不是 SQLite／MySQL 连接配置，也不替代 `dataSource.json`。
+- 后台 `/multiTenant/sourceMapping` 仅显示供应商来源、插件和社区三项其他业务草稿，不提供模型草稿开关；模型配置统一进入真实模型路由。SQL 契约仍保留 `models`、`providers`、`plugins`、`community` 四字段以兼容旧记录，保存时保留旧 `models` 字段，不将它用于实际模型分派；目标仍只允许 `backend`／`omniflowCloud`，旧缺省四项云端。这不是 SQLite／MySQL 连接配置，也不替代 `dataSource.json`。
 - 映射独立保存在 SQL 表 `multiTenantSourceMapping`，不混入宿主完整设置或注册策略。读取、保存复用领域包与 ORM；保存携带 `revision` 并使用 CAS，旧版本冲突返回 `409`，保留客户端修改，不无条件重试、重置或删除记录。
 - 仅已认证超管可访问 `GET /api/multiTenant/sourceMapping/get` 与 `PUT /api/multiTenant/sourceMapping/save`。公开创作网关拒绝管理路径并返回 `403`；普通账号或自报身份不能读取或改写平台映射。
 - 用户后续明确授权模型显式路由、价格及余额扣费，覆盖此前“全部只存草稿、暂不计费”的阶段限制。模型请求通过 `gateway` 统一解析已启用显式路由实际处理，`models` 保留底层模型领域职责；`sourceMapping` 快照仍为 `applied: false`，其中供应商来源、插件与社区三项仍仅保存草稿，不能宣称相应业务已切换。
@@ -140,7 +140,7 @@ data/
 
 ## 统一模型网关与宿主边界
 
-- 所有模型入口复用 `@toonflow/multi-tenant-gateway` 的同一编排契约。来源按路由 `target` 注册 `backend`／`toonflowCloud` 的 `ModelSource` 并由网关分派；模型类型使用同一适配器契约声明能力，不为文本、图片、视频、音频重新建立平行的路由或计费门面。
+- 所有模型入口复用 `@toonflow/multi-tenant-gateway` 的同一编排契约。来源按路由 `target` 注册 `backend`／`omniflowCloud` 的 `ModelSource` 并由网关分派；模型类型使用同一适配器契约声明能力，不为文本、图片、视频、音频重新建立平行的路由或计费门面。
 - `apps/server/src/utils/multiTenant/gateway.ts` 仅做 composition：注入实际数据目录、启停读取、来源／协议适配器、专用云解析与加载、价格展示格式。`modelAdapters.ts` 只负责来源、上游协议结构、公开 capabilities、纯参数校验及可信最大用量；入口不得复制价格计算、钱包状态转换、来源选择和计费分支。旧宿主 `multiTenant/models.ts`、`billing.ts` 已移除，不能在其他入口重建同职责实现。
 - 管理 HTTP 路由和 `management.ts` 只做身份授权、入参校验与转发，管理、目录、报价、生成和账务统一调用网关。文本通过 `gateway.run` 组合预占、执行和完成处理，不恢复 `reserveTextCharge` 等入口自编排；结算失败不得进入执行失败的退款分支。
 - 已认证身份通过服务端 AsyncLocalStorage 传递，在 Agent 模型配置创建时捕获并随 runtime 保留；每个 SDK turn（含摘要、子 Agent、singleAgent、A2A）沿同一 `gateway.run`、可信 usageTracker、报价与 finalize，不因后台继续运行而退回个人凭据或漏记账。singleAgent 复用解析后的 `runtimeModel`，不能按 alias 再走 SDK 默认模型回退；保留 Anthropic thinking 等协议元数据。此内部统一不开放普通账号原本 `403` 的 Agent 路由。
@@ -156,7 +156,7 @@ data/
 ## 模型路由、专用云凭据与余额计费
 
 - 后台 `/multiTenant/providers` 维护供应商与平台专用云凭据，`/multiTenant/models` 维护模型路由，`/multiTenant/prices` 维护用户售价与可选上游成本。模型、供应商及账务管理接口仅允许已认证超管，公开创作入口返回 `403`。路由保存使用 `revision` CAS；旧路由 ID 不得移除，只能停用，不删除历史关联与账目。
-- 对外别名 `publicId`、内部永久 `route.id` 与真实 `upstreamModelId` 必须分开。例如创作 Web 请求 `qwen8`，经多租户后端路由到实际 `gpt6` 或 Toonflow 云来源；管理员可编辑别名及改绑上游，但不能改变既有路由的内部身份。旧记录未设置 `publicId` 时回退内部 UUID，别名不能重复或占用其他路由的内部 ID。
+- 对外别名 `publicId`、内部永久 `route.id` 与真实 `upstreamModelId` 必须分开。例如创作 Web 请求 `qwen8`，经多租户后端路由到实际 `gpt6` 或 Omniflow 云来源；管理员可编辑别名及改绑上游，但不能改变既有路由的内部身份。旧记录未设置 `publicId` 时回退内部 UUID，别名不能重复或占用其他路由的内部 ID。
 - 保存仅对新建、新启用或实际 `type/target/providerId/upstreamModelId` 绑定改变的启用路由检查当前上游可用性。既有失效绑定不变时，不能阻止逐条停用、改名或改价；继续保留永久 ID、schema 和 CAS 校验，不能将兼容旧失效记录当作允许新建失效绑定。
 - 创作端目录每条路由仅发布一条 `providerId: "multiTenant"`、`modelId: publicId`，并带 `routeId` 供旧 UUID 选择迁移；不能把别名和 UUID 发布为两个重复模型。共享选择逻辑应按旧 `routeId` 找回并迁移到当前 `modelId`，旧供应商／模型配对仍不能绕过网关。新请求按当前绑定解析，历史 execution、价格和任务快照沿原路由 ID／版本恢复，不受改名或改绑影响。
 - 文本、图片、视频、音频选择统一复用 `nodeAi`／`modelCatalog`，设置目录也来自同一来源。平台选择保留稳定 `routeId`，真正 HTTP 提交前 fresh 读取目录解析当前 `publicId`；兼容旧 UUID 与仍能关联的当前 alias，离线旧 alias 无法关联到内部路由时明确要求重选，不能猜绑定或静默选其他模型。

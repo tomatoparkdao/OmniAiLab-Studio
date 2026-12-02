@@ -32,3 +32,26 @@ Thumbs.db
 .tmp/
 .claude
 /_sandbox/
+
+# 打包产物：仓库内不保留任何安装包，统一由 CI 构建后在 Releases 发布
+*.exe
+*.msi
+*.dmg
+*.pkg
+*.deb
+*.rpm
+*.AppImage
+*.appimage
+*.apk
+*.aab
+*.zip
+*.7z
+*.tar.gz
+*.blockmap
+latest.yml
+latest-mac.yml
+latest-linux.yml
+/apps/desktop/artifacts/
+/apps/desktop/build/
+/packages/startup/assets/
+!packages/startup/assets/**/*.json

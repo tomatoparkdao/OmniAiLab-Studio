@@ -24,7 +24,7 @@
 flowchart TB
   desktop["桌面主窗口：原创作 Web"] --> local["127.0.0.1：随机端口<br/>桌面 gateway"]
   browser["浏览器：原创作 Web"] --> server["独立 server：默认 3000<br/>可由 TOONFLOW_SERVER_PORT 配置"]
-  device["已配对设备／另一台 Toonflow"] --> remote["设备端 remoteConnection 代理"]
+  device["已配对设备／另一台 Omniflow"] --> remote["设备端 remoteConnection 代理"]
   remote --> mobile["目标主机 mobileLink<br/>默认 43123，设备 Token"]
   local --> app["目标实例唯一的 Bun / Express app<br/>createApp 只创建一次"]
   server --> app
@@ -33,8 +33,8 @@ flowchart TB
   api --> models["原模型执行入口<br/>文本 SDK／媒体供应商 .ts"]
   api --> channel["channel 业务渠道<br/>账号／钱包／市场／社区／供应商来源"]
   api --> files["设置／项目／素材／任务／插件等工具"]
-  models --> upstream["第三方模型 API 或 Toonflow 云<br/>使用原配置的供应商凭据"]
-  channel --> cloud["Toonflow 云业务接口"]
+  models --> upstream["第三方模型 API 或 Omniflow 云<br/>使用原配置的供应商凭据"]
+  channel --> cloud["Omniflow 云业务接口"]
   files --> disk["settings.json、工作区、data 目录"]
 ```
 
@@ -64,7 +64,7 @@ flowchart TB
   creation --> gateway["统一 modelGateway<br/>目录、别名路由、报价、预占、结算"]
   sql -.->|"读取有效配置"| gateway
   gateway --> thirdParty["平台供应商 → 第三方模型"]
-  gateway --> cloud["平台专用云凭据 → Toonflow 云模型"]
+  gateway --> cloud["平台专用云凭据 → Omniflow 云模型"]
   gateway --> sql
   creation --> workspace["统一工作区授权／文件入口<br/>主机旧项目；普通账号独立目录"]
 ```
@@ -138,7 +138,7 @@ flowchart TB
 | `ai` | 9 | 文本／媒体目录、生成、媒体报价、余额与任务 → AI／媒体工具 → 多租户时统一 gateway |
 | `assets` | 6 | 全局素材读写与预览 → 素材目录；普通账号未开放 |
 | `browser` | 2 | 浏览器工具状态与控制 → 服务端浏览器运行时 |
-| `channel` | 37 | 账号、社区、模型、供应商、插件、子账号、用户与钱包 → getChannel → Toonflow 云业务 |
+| `channel` | 37 | 账号、社区、模型、供应商、插件、子账号、用户与钱包 → getChannel → Omniflow 云业务 |
 | `desktop` | 16 | 窗口、目录选择、更新等 → 桌面宿主能力与原生请求校验 |
 | `ext` | 6 | 扩展插件列表、内容、安装与控制 → 扩展目录与插件工具 |
 | `ffmpeg` | 6 | 媒体处理 → 共享 FFmpeg 能力与工作区文件 |
@@ -195,11 +195,11 @@ flowchart TB
   snapshot --> reserve["统一 reserve / reserveSnapshot<br/>普通账号 SQL 预占；超管免内部钱包"]
   reserve --> execute{"按已冻结来源执行"}
   execute -->|"target=backend"| backend["平台第三方配置<br/>复用文本 SDK／媒体 .ts VM"]
-  execute -->|"target=toonflowCloud"| cloud["平台专用云配置<br/>复用文本 SDK／云媒体供应商"]
+  execute -->|"target=omniflowCloud"| cloud["平台专用云配置<br/>复用文本 SDK／云媒体供应商"]
   backend --> provider["实际第三方模型服务"]
-  cloud --> toonflow["实际 Toonflow 云模型服务"]
+  cloud --> omniflow["实际 Omniflow 云模型服务"]
   provider --> outcome["可信用量、提交与交付证据<br/>统一 ModelOutcome"]
-  toonflow --> outcome
+  omniflow --> outcome
   outcome --> finalize["gateway.finalize"]
   finalize --> settled["可信用量 → settled<br/>结算并归还预占差额"]
   finalize --> released["明确可释放且无交付 → released"]

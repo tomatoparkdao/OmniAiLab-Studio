@@ -1,15 +1,15 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=header&text=Toonflow&fontSize=90&fontColor=ffffff&animation=fadeIn&fontAlignY=50" alt="Toonflow" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=header&text=Omniflow&fontSize=90&fontColor=ffffff&animation=fadeIn&fontAlignY=50" alt="Omniflow" width="100%" />
 
 <p>
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app">
+  <a href="https://github.com/tomatoparkdao/OmniAiLab-Studio">
     <img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
   </a>
   &nbsp;|&nbsp;
-  <a href="https://gitee.com/HBAI-Ltd/Toonflow-app">
+  <a href="https://gitee.com/tomatoparkdao/OmniAiLab-Studio">
     <img src="https://img.shields.io/badge/Gitee-C71D23?style=flat-square&logo=gitee&logoColor=white" alt="Gitee" />
   </a>
   &nbsp;|&nbsp;
-  <a href="https://atomgit.com/HBAI-Ltd/Toonflow-app">
+  <a href="https://atomgit.com/tomatoparkdao/OmniAiLab-Studio">
     <img src="../images/atomgitLogo.svg" alt="AtomGit" height="20" />
   </a>
 </p>
@@ -45,32 +45,29 @@
 <div align="center">
 
 <p align="center">
-  <img src="../images/logo.png" alt="Logo Toonflow" width="120" height="120" />
+  <img src="../images/omniflow-logo.png" alt="Logo Omniflow" width="120" height="120" />
 </p>
 
 <a href="https://git.io/typing-svg">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&size=40&duration=3000&pause=1000&color=FFFFFF&center=true&vCenter=true&width=600&lines=Toonflow;AI%20Short%20Drama%20Studio;Turn%20ideas%20into%20stories" />
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=40&duration=3000&pause=1000&color=000000&center=true&vCenter=true&width=600&lines=Toonflow;AI%20Short%20Drama%20Studio;Turn%20ideas%20into%20stories" alt="Toonflow · Studio Drama Pendek AI · Jadikan idea sebagai cerita" width="600" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&size=40&duration=3000&pause=1000&color=FFFFFF&center=true&vCenter=true&width=600&lines=Omniflow;AI%20Short%20Drama%20Studio;Turn%20ideas%20into%20stories" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=40&duration=3000&pause=1000&color=000000&center=true&vCenter=true&width=600&lines=Omniflow;AI%20Short%20Drama%20Studio;Turn%20ideas%20into%20stories" alt="Omniflow · Studio Drama Pendek AI · Jadikan idea sebagai cerita" width="600" />
   </picture>
 </a>
 
 <p align="center">
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app/stargazers">
-    <img src="https://img.shields.io/github/stars/HBAI-Ltd/Toonflow-app?style=for-the-badge&logo=github" alt="Lencana Bintang" />
+  <a href="https://github.com/tomatoparkdao/OmniAiLab-Studio/stargazers">
+    <img src="https://img.shields.io/github/stars/tomatoparkdao/OmniAiLab-Studio?style=for-the-badge&logo=github" alt="Lencana Bintang" />
   </a>
   <a href="../../LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="Lencana MIT License" />
   </a>
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app/releases">
-    <img src="https://img.shields.io/github/v/release/HBAI-Ltd/Toonflow-app?style=for-the-badge" alt="Keluaran" />
-  </a>
-</p>
+  </p>
 <p align="center">
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app/network/members">
-    <img src="https://img.shields.io/github/forks/HBAI-Ltd/Toonflow-app?style=for-the-badge&logo=github&color=orange" alt="Lencana Cabang" />
+  <a href="https://github.com/tomatoparkdao/OmniAiLab-Studio/network/members">
+    <img src="https://img.shields.io/github/forks/tomatoparkdao/OmniAiLab-Studio?style=for-the-badge&logo=github&color=orange" alt="Lencana Cabang" />
   </a>
-  <a href="https://atomgit.com/HBAI-Ltd/Toonflow-app">
+  <a href="https://atomgit.com/tomatoparkdao/OmniAiLab-Studio">
     <img src="https://img.shields.io/badge/AtomGit-G--Star%20No.540-FF6B35?style=for-the-badge&logo=git&logoColor=white" alt="AtomGit G-Star No.540" />
   </a>
   <a href="https://discord.gg/HEjKmpNpAZ">
@@ -78,48 +75,48 @@
   </a>
 </p>
 <p align="center">
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app/issues">
-    <img src="https://img.shields.io/github/issues/HBAI-Ltd/Toonflow-app?style=for-the-badge&color=F48D73" alt="Isu" />
+  <a href="https://github.com/tomatoparkdao/OmniAiLab-Studio/issues">
+    <img src="https://img.shields.io/github/issues/tomatoparkdao/OmniAiLab-Studio?style=for-the-badge&color=F48D73" alt="Isu" />
   </a>
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app/graphs/contributors">
-    <img src="https://img.shields.io/github/contributors/HBAI-Ltd/Toonflow-app?style=for-the-badge&color=2088FF" alt="Penyumbang" />
+  <a href="https://github.com/tomatoparkdao/OmniAiLab-Studio/graphs/contributors">
+    <img src="https://img.shields.io/github/contributors/tomatoparkdao/OmniAiLab-Studio?style=for-the-badge&color=2088FF" alt="Penyumbang" />
   </a>
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app/commits">
-    <img src="https://img.shields.io/github/last-commit/HBAI-Ltd/Toonflow-app?style=for-the-badge&color=blueviolet" alt="Komit Terkini" />
+  <a href="https://github.com/tomatoparkdao/OmniAiLab-Studio/commits">
+    <img src="https://img.shields.io/github/last-commit/tomatoparkdao/OmniAiLab-Studio?style=for-the-badge&color=blueviolet" alt="Komit Terkini" />
   </a>
 </p>
 <p align="center">
   <img src="https://ziadoua.github.io/m3-Markdown-Badges/badges/TypeScript/typescript2.svg" alt="TypeScript" height="28" />&nbsp;
   <img src="https://img.shields.io/badge/Bun-1.4.5-14151A?style=for-the-badge&logo=bun&logoColor=white" alt="Bun 1.4.5" />&nbsp;
   <img src="https://img.shields.io/badge/Vue-3-42B883?style=for-the-badge&logo=vuedotjs&logoColor=white" alt="Vue 3" />&nbsp;
-  <img src="https://img.shields.io/badge/Desktop-Electrobun-8257E5?style=for-the-badge" alt="Electrobun" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
 </p>
 
 <p align="center">
   <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/daily?language=HTML" alt="HBAI-Ltd/Toonflow-app | Trendshift HTML Repository Of The Day" width="250" height="55" />
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/daily?language=HTML" alt="tomatoparkdao/OmniAiLab-Studio | Trendshift HTML Repository Of The Day" width="250" height="55" />
   </a>
   <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/daily?language=Vue" alt="HBAI-Ltd/Toonflow-app | Trendshift Vue Repository Of The Day" width="250" height="55" />
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/daily?language=Vue" alt="tomatoparkdao/OmniAiLab-Studio | Trendshift Vue Repository Of The Day" width="250" height="55" />
   </a>
   <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/daily?language=TypeScript" alt="HBAI-Ltd/Toonflow-app | Trendshift TypeScript Repository Of The Day" width="250" height="55" />
-  </a>
-</p>
-<p align="center">
-  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/weekly?language=Vue" alt="HBAI-Ltd/Toonflow-app | Trendshift Vue Repository Of The Week" width="250" height="55" />
-  </a>
-  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/weekly?language=HTML" alt="HBAI-Ltd/Toonflow-app | Trendshift HTML Repository Of The Week" width="250" height="55" />
-  </a>
-  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/weekly?language=TypeScript" alt="HBAI-Ltd/Toonflow-app | Trendshift TypeScript Repository Of The Week" width="250" height="55" />
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/daily?language=TypeScript" alt="tomatoparkdao/OmniAiLab-Studio | Trendshift TypeScript Repository Of The Day" width="250" height="55" />
   </a>
 </p>
 <p align="center">
   <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/monthly?language=HTML" alt="HBAI-Ltd/Toonflow-app | Trendshift HTML Repository Of The Month" width="250" height="55" />
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/weekly?language=Vue" alt="tomatoparkdao/OmniAiLab-Studio | Trendshift Vue Repository Of The Week" width="250" height="55" />
+  </a>
+  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/weekly?language=HTML" alt="tomatoparkdao/OmniAiLab-Studio | Trendshift HTML Repository Of The Week" width="250" height="55" />
+  </a>
+  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/weekly?language=TypeScript" alt="tomatoparkdao/OmniAiLab-Studio | Trendshift TypeScript Repository Of The Week" width="250" height="55" />
+  </a>
+</p>
+<p align="center">
+  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/monthly?language=HTML" alt="tomatoparkdao/OmniAiLab-Studio | Trendshift HTML Repository Of The Month" width="250" height="55" />
   </a>
 </p>
 
@@ -134,12 +131,12 @@
     <tr>
       <td width="50%" align="center">
         <a href="../images/gStar.png">
-          <img src="../images/gStar.png" alt="Sijil AtomGit G-Star No.540 Toonflow" width="100%" />
+          <img src="../images/gStar.png" alt="Sijil AtomGit G-Star No.540 Omniflow" width="100%" />
         </a>
       </td>
       <td width="50%" align="center">
         <a href="../images/gvp.jpg">
-          <img src="../images/gvp.jpg" alt="Sijil Gitee GVP Toonflow" width="100%" />
+          <img src="../images/gvp.jpg" alt="Sijil Gitee GVP Omniflow" width="100%" />
         </a>
       </td>
     </tr>
@@ -147,11 +144,8 @@
 </div>
 
 <p align="center">
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app/releases">Muat Turun</a> ·
   <a href="https://qcn7xdsqgc4z.feishu.cn/docx/RXFqdgR2Xo0dXZxGfd0cZCGgnwf">Panduan Pengguna</a> ·
-  <a href="https://api.toonflow.net/console/plugIn">Pasaran Pemalam</a> ·
   <a href="https://qcn7xdsqgc4z.feishu.cn/docx/KNBNd9naqolsy6xjAOCcEAkqnRd">Dokumentasi Pembangun</a> ·
-  <a href="https://api.toonflow.net/">Platform Model Rasmi</a>
 </p>
 
 <p align="center">
@@ -159,36 +153,32 @@
   <a href="https://www.bilibili.com/video/BV1z4sS6NEA3">Demo previs TrumanMap</a>
 </p>
 
-<p align="center">🔥 Drama pendek yang dibina berasaskan Toonflow telah mencapai jutaan, puluhan juta hingga lebih 100 juta tontonan di Hongguo. <a href="#works">Lihat karya</a></p>
-
-https://github.com/user-attachments/assets/56d81114-7521-454c-9ec9-972567eddda9
-
 ---
 
 ## 1. 💛 Penaja dan Sokongan
 
-Terima kasih kepada rakan kongsi berikut kerana menyokong projek sumber terbuka Toonflow.
+Terima kasih kepada rakan kongsi berikut kerana menyokong projek sumber terbuka Omniflow.
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://metaso.cn/minimax-h3/?s=toon"><img src="../images/sponsors/metaso.svg" alt="Metaso" height="28" valign="middle" /> <strong>Metaso</strong></a>
+      <a href="https://metaso.cn/minimax-h3/?s=omniflow"><img src="../images/sponsors/metaso.svg" alt="Metaso" height="28" valign="middle" /> <strong>Metaso</strong></a>
       <br />
-      <sub>Penjanaan video MiniMax H3 pada kos berpatutan: hanya ¥0.09 sesaat pada 768P dan ¥0.15 sesaat pada 2K (CNY, yuan China). Menyokong resolusi 2K asli, audio dan video yang disegerakkan, API serasi OpenAI, ComfyUI serta kanvas tanpa had, tanpa perlu menyediakan GPU sendiri. <a href="https://metaso.cn/minimax-h3/?s=toon">Daftar melalui pautan khas ini</a> untuk menerima kredit bonus dan tawaran eksklusif. Untuk urusan perniagaan, hubungi metasota12 di WeChat.</sub>
+      <sub>Penjanaan video MiniMax H3 pada kos berpatutan: hanya ¥0.09 sesaat pada 768P dan ¥0.15 sesaat pada 2K (CNY, yuan China). Menyokong resolusi 2K asli, audio dan video yang disegerakkan, API serasi OpenAI, ComfyUI serta kanvas tanpa had, tanpa perlu menyediakan GPU sendiri. <a href="https://metaso.cn/minimax-h3/?s=omniflow">Daftar melalui pautan khas ini</a> untuk menerima kredit bonus dan tawaran eksklusif. Untuk urusan perniagaan, hubungi metasota12 di WeChat.</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://go.apimart.ai/gh-toonflow-app"><img src="../images/sponsors/apiMart.jpg" alt="APIMart" height="28" valign="middle" /> <strong>APIMart</strong></a>
+      <a href="https://go.apimart.ai/gh-OmniAiLab-Studio"><img src="../images/sponsors/apiMart.jpg" alt="APIMart" height="28" valign="middle" /> <strong>APIMart</strong></a>
       <br />
-      <sub>Terima kasih kepada APIMart kerana menaja projek ini! APIMart ialah platform API mampu milik untuk penjanaan imej dan video dengan AI. Harga GPT-Image-2 bermula pada $0.006 setiap imej, membolehkan lebih 160 imej dihasilkan dengan $1. Imej dan video menggunakan satu API tak segerak yang sama: hantar tugas, terima ID tugas tersebut dan dapatkan hasil melalui panggilan balik. Proses kelompok 10,000 imej tanpa tamat masa dan tukar model tanpa mengubah kod. Bayar mengikut penggunaan, tanpa yuran bulanan. <a href="https://go.apimart.ai/gh-toonflow-app">Daftar di sini</a> untuk bermula.</sub>
+      <sub>Terima kasih kepada APIMart kerana menaja projek ini! APIMart ialah platform API mampu milik untuk penjanaan imej dan video dengan AI. Harga GPT-Image-2 bermula pada $0.006 setiap imej, membolehkan lebih 160 imej dihasilkan dengan $1. Imej dan video menggunakan satu API tak segerak yang sama: hantar tugas, terima ID tugas tersebut dan dapatkan hasil melalui panggilan balik. Proses kelompok 10,000 imej tanpa tamat masa dan tukar model tanpa mengubah kod. Bayar mengikut penggunaan, tanpa yuran bulanan. <a href="https://go.apimart.ai/gh-OmniAiLab-Studio">Daftar di sini</a> untuk bermula.</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://www.compshare.cn/video-studio?ytag=GPU_YY_YX_git_toonflow"><img src="../images/sponsors/compShare.png" alt="CompShare" height="28" valign="middle" /> <strong>CompShare</strong></a>
+      <a href="https://www.compshare.cn/video-studio?ytag=GPU_YY_YX_git_omniflow"><img src="../images/sponsors/compShare.png" alt="CompShare" height="28" valign="middle" /> <strong>CompShare</strong></a>
       <br />
       <sub>CompShare menawarkan penjanaan video H3 pada kos berpatutan, termasuk teks kepada video, kawalan bingkai pertama dan terakhir serta mod rujukan serba lengkap. Jana video sehingga 30 saat dalam resolusi 2K asli, dengan harga 768P hanya CNY 0.08 sesaat. Menyokong akses API, permintaan serentak berskala tinggi untuk perusahaan dan pengeluaran invois layan diri.</sub>
       <br /><br />
-      <sub>🎁 <a href="https://www.compshare.cn/video-studio?ytag=GPU_YY_YX_git_toonflow">Daftar melalui pautan khas ini</a> untuk menerima kredit percubaan platform percuma bernilai CNY 5!</sub>
+      <sub>🎁 <a href="https://www.compshare.cn/video-studio?ytag=GPU_YY_YX_git_omniflow">Daftar melalui pautan khas ini</a> untuk menerima kredit percubaan platform percuma bernilai CNY 5!</sub>
     </td>
     <td width="50%" valign="top">
       <a href="https://weimeta.cn/console/invite/accept?aff=INV202611191734123p9JeY"><img src="../images/sponsors/weimeta.svg" alt="WEIMETA AI" height="28" valign="middle" /> <strong>WEIMETA AI</strong></a>
@@ -230,7 +220,7 @@ Terima kasih kepada rakan kongsi berikut kerana menyokong projek sumber terbuka 
 
 ### Soalan lazim
 
-**Apakah Toonflow?** Platform sumber terbuka untuk drama pendek AI, komik AI dan video AI.
+**Apakah Omniflow?** Platform sumber terbuka untuk drama pendek AI, komik AI dan video AI.
 
 **Adakah ia percuma?** Berlesen MIT, percuma untuk dihos sendiri; API model pihak ketiga mungkin berbayar.
 
@@ -254,16 +244,14 @@ Bahasa yang disokong: 简体中文, 繁體中文, English, 日本語, Русск
 
 Syot dan blocking dijana mengikut dialog; monitor memaparkan imej dan sari kata secara langsung. 📺 [Tonton demo](https://www.bilibili.com/video/BV1z4sS6NEA3)
 
-https://github.com/user-attachments/assets/bb2f7bfe-46de-44ff-b3b3-95379f9d4b20
-
 <p align="center">
-  <a href="../images/screenshots/trumanMapTimeline.webp"><img src="../images/screenshots/trumanMapTimeline.webp" alt="Toonflow · Tampal skrip, terus previs 3D" width="100%" /></a>
+  <a href="../images/screenshots/trumanMapTimeline.webp"><img src="../images/screenshots/trumanMapTimeline.webp" alt="Omniflow · Tampal skrip, terus previs 3D" width="100%" /></a>
 </p>
 
 <table>
   <tr>
-    <td width="50%"><a href="../images/screenshots/trumanMapShot.webp"><img src="../images/screenshots/trumanMapShot.webp" alt="Toonflow · Tampal skrip, terus previs 3D" width="100%" /></a></td>
-    <td width="50%"><a href="../images/screenshots/trumanMapStreet.webp"><img src="../images/screenshots/trumanMapStreet.webp" alt="Toonflow · Tampal skrip, terus previs 3D" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapShot.webp"><img src="../images/screenshots/trumanMapShot.webp" alt="Omniflow · Tampal skrip, terus previs 3D" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapStreet.webp"><img src="../images/screenshots/trumanMapStreet.webp" alt="Omniflow · Tampal skrip, terus previs 3D" width="100%" /></a></td>
   </tr>
 </table>
 
@@ -272,13 +260,13 @@ https://github.com/user-attachments/assets/bb2f7bfe-46de-44ff-b3b3-95379f9d4b20
 Tembok kota, jalan, terusan, kuil dan gunung: lebih 1,500 objek.
 
 <p align="center">
-  <a href="../images/screenshots/trumanMapTown.webp"><img src="../images/screenshots/trumanMapTown.webp" alt="Toonflow · Pekan air Jiangnan tanpa penghujung" width="100%" /></a>
+  <a href="../images/screenshots/trumanMapTown.webp"><img src="../images/screenshots/trumanMapTown.webp" alt="Omniflow · Pekan air Jiangnan tanpa penghujung" width="100%" /></a>
 </p>
 
 <table>
   <tr>
-    <td width="50%"><a href="../images/screenshots/trumanMapAerial.webp"><img src="../images/screenshots/trumanMapAerial.webp" alt="Toonflow · Pekan air Jiangnan tanpa penghujung" width="100%" /></a></td>
-    <td width="50%"><a href="../images/screenshots/trumanMapTemple.webp"><img src="../images/screenshots/trumanMapTemple.webp" alt="Toonflow · Pekan air Jiangnan tanpa penghujung" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapAerial.webp"><img src="../images/screenshots/trumanMapAerial.webp" alt="Omniflow · Pekan air Jiangnan tanpa penghujung" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapTemple.webp"><img src="../images/screenshots/trumanMapTemple.webp" alt="Omniflow · Pekan air Jiangnan tanpa penghujung" width="100%" /></a></td>
   </tr>
 </table>
 
@@ -286,8 +274,8 @@ Tembok kota, jalan, terusan, kuil dan gunung: lebih 1,500 objek.
 
 <table>
   <tr>
-    <td width="50%"><a href="../images/screenshots/trumanMapSets.webp"><img src="../images/screenshots/trumanMapSets.webp" alt="Toonflow · 64 set siap + 80,000+ aset" width="100%" /></a></td>
-    <td width="50%"><a href="../images/screenshots/trumanMapAssets.webp"><img src="../images/screenshots/trumanMapAssets.webp" alt="Toonflow · 64 set siap + 80,000+ aset" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapSets.webp"><img src="../images/screenshots/trumanMapSets.webp" alt="Omniflow · 64 set siap + 80,000+ aset" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapAssets.webp"><img src="../images/screenshots/trumanMapAssets.webp" alt="Omniflow · 64 set siap + 80,000+ aset" width="100%" /></a></td>
   </tr>
 </table>
 
@@ -295,12 +283,12 @@ Tembok kota, jalan, terusan, kuil dan gunung: lebih 1,500 objek.
 
 <table>
   <tr>
-    <td width="50%"><a href="../images/screenshots/trumanMapRain.webp"><img src="../images/screenshots/trumanMapRain.webp" alt="Toonflow · Cuaca, masa dan rupa bumi sekali klik" width="100%" /></a></td>
-    <td width="50%"><a href="../images/screenshots/trumanMapBrush.webp"><img src="../images/screenshots/trumanMapBrush.webp" alt="Toonflow · Cuaca, masa dan rupa bumi sekali klik" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapRain.webp"><img src="../images/screenshots/trumanMapRain.webp" alt="Omniflow · Cuaca, masa dan rupa bumi sekali klik" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapBrush.webp"><img src="../images/screenshots/trumanMapBrush.webp" alt="Omniflow · Cuaca, masa dan rupa bumi sekali klik" width="100%" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="../images/screenshots/trumanMapWorld.webp"><img src="../images/screenshots/trumanMapWorld.webp" alt="Toonflow · Cuaca, masa dan rupa bumi sekali klik" width="100%" /></a></td>
-    <td width="50%"><a href="../images/screenshots/trumanMapHome.webp"><img src="../images/screenshots/trumanMapHome.webp" alt="Toonflow · Cuaca, masa dan rupa bumi sekali klik" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapWorld.webp"><img src="../images/screenshots/trumanMapWorld.webp" alt="Omniflow · Cuaca, masa dan rupa bumi sekali klik" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapHome.webp"><img src="../images/screenshots/trumanMapHome.webp" alt="Omniflow · Cuaca, masa dan rupa bumi sekali klik" width="100%" /></a></td>
   </tr>
 </table>
 
@@ -312,88 +300,56 @@ Papan cerita, lembaran empat pandangan, video previs, animatik dan senarai syot 
 
 <table>
   <tr>
-    <td width="50%"><a href="../images/screenshots/canvasNodeMenu.webp"><img src="../images/screenshots/canvasNodeMenu.webp" alt="Toonflow · Kanvas tanpa had + pembantu AI" width="100%" /></a></td>
-    <td width="50%"><a href="../images/screenshots/canvasAgent.webp"><img src="../images/screenshots/canvasAgent.webp" alt="Toonflow · Kanvas tanpa had + pembantu AI" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/canvasNodeMenu.webp"><img src="../images/screenshots/canvasNodeMenu.webp" alt="Omniflow · Kanvas tanpa had + pembantu AI" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/canvasAgent.webp"><img src="../images/screenshots/canvasAgent.webp" alt="Omniflow · Kanvas tanpa had + pembantu AI" width="100%" /></a></td>
   </tr>
 </table>
 
 ### Sorotan 7 | Video berbilang rujukan
 
 <p align="center">
-  <a href="../images/screenshots/videoGenerationNode.webp"><img src="../images/screenshots/videoGenerationNode.webp" alt="Toonflow · Video berbilang rujukan" width="100%" /></a>
+  <a href="../images/screenshots/videoGenerationNode.webp"><img src="../images/screenshots/videoGenerationNode.webp" alt="Omniflow · Video berbilang rujukan" width="100%" /></a>
 </p>
 
 ### Sorotan 8 | Dokumen skrip dan ruang kerja
 
 <p align="center">
-  <a href="../images/screenshots/canvasDocument.webp"><img src="../images/screenshots/canvasDocument.webp" alt="Toonflow · Dokumen skrip dan ruang kerja" width="100%" /></a>
+  <a href="../images/screenshots/canvasDocument.webp"><img src="../images/screenshots/canvasDocument.webp" alt="Omniflow · Dokumen skrip dan ruang kerja" width="100%" /></a>
 </p>
 
 ### Sorotan 9 | Laman utama dan pustaka aset
 
 <table>
   <tr>
-    <td width="50%"><a href="../images/screenshots/home.webp"><img src="../images/screenshots/home.webp" alt="Toonflow · Laman utama dan pustaka aset" width="100%" /></a></td>
-    <td width="50%"><a href="../images/screenshots/assetLibrary.webp"><img src="../images/screenshots/assetLibrary.webp" alt="Toonflow · Laman utama dan pustaka aset" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/home.webp"><img src="../images/screenshots/home.webp" alt="Omniflow · Laman utama dan pustaka aset" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/assetLibrary.webp"><img src="../images/screenshots/assetLibrary.webp" alt="Omniflow · Laman utama dan pustaka aset" width="100%" /></a></td>
   </tr>
 </table>
 
 ### Sorotan 10 | Pasaran plugin
 
-Lebih banyak plugin di [pasaran plugin versi web](https://api.toonflow.net/console/plugIn).
-
 <p align="center">
-  <a href="../images/screenshots/pluginMarket.webp"><img src="../images/screenshots/pluginMarket.webp" alt="Toonflow · Pasaran plugin" width="100%" /></a>
+  <a href="../images/screenshots/pluginMarket.webp"><img src="../images/screenshots/pluginMarket.webp" alt="Omniflow · Pasaran plugin" width="100%" /></a>
 </p>
 
 ---
 
 ## 4. 🚀 Muat Turun dan Pemasangan
 
-### 4.1 Pemasangan Aplikasi
+### 4.1 Web and Server Deployment
 
-| Sistem Pengendalian | GitHub |
-| --- | --- |
-| Windows | [Keluaran](https://github.com/HBAI-Ltd/Toonflow-app/releases) |
-| macOS | [Keluaran](https://github.com/HBAI-Ltd/Toonflow-app/releases) |
-| Android ARM64 | [Muat turun APK](https://github.com/HBAI-Ltd/Toonflow-app/releases/latest) |
+Omniflow runs as a Web + Server application. Install Git, [Bun 1.4.5](https://bun.sh/docs/installation) and FFmpeg first, then:
 
-Aplikasi Android hanya menyokong peranti ARM64. Muat turun dan pasang `toonflow-VERSION-android-arm64.apk` daripada halaman keluaran. Aplikasi ini merangkumi backend Bun setempat dan boleh berjalan secara kendiri. Anda juga boleh menggunakan Sambungan peranti pada halaman utama untuk mengimbas kod QR atau menyambung secara manual ke komputer atau backend yang telah mengaktifkan perkongsian pada rangkaian setempat atau internet.
-
-Pemasang Windows mengesan dan memasang WebView2 secara automatik. Jika aplikasi terus tertutup selepas pemasangan, muat turun dan pasang persekitaran masa jalan secara manual daripada [halaman muat turun WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
-
-Pada macOS (Apple Silicon), seret Toonflow ke folder Applications dan bukanya terus. Anda tidak perlu menjalankan arahan terminal terlebih dahulu. Jika macOS memaparkan amaran keselamatan, ikuti langkah di bawah mengikut urutan.
-
-<details>
-<summary><strong>Jika Toonflow tidak dapat dipasang atau dibuka pada macOS</strong></summary>
-
-**1. Benarkan Toonflow dalam Privasi & Keselamatan**
-
-Jika anda melihat amaran bahawa pembangun tidak dapat disahkan atau Apple tidak dapat memeriksa aplikasi untuk perisian hasad, cuba buka Toonflow terlebih dahulu. Kemudian pergi ke Tetapan Sistem → Privasi & Keselamatan, cari mesej bahawa Toonflow telah disekat, klik Buka Juga dan sahkan apabila diminta. Rujuk [arahan rasmi Apple](https://support.apple.com/zh-cn/102445).
-
-**2. Jika sekatan kuarantin masih menghalang aplikasi dibuka, cuba buang atribut kuarantin**
-
-Selepas memastikan aplikasi diperoleh daripada halaman keluaran rasmi dan berada dalam Applications, jalankan arahan berikut dalam Terminal dan cuba buka semula. Laraskan laluan jika nama aplikasi atau lokasi pemasangan berbeza.
-
-```bash
-sudo xattr -rd com.apple.quarantine /Applications/toonflow.app
+```sh
+git clone https://github.com/tomatoparkdao/OmniAiLab-Studio.git
+cd OmniAiLab-Studio
+bun install --frozen-lockfile
+bun run build:server
+mkdir -p data/workspaces/myProject
+bun run start:server
 ```
 
-**3. Pilihan terakhir: benarkan aplikasi daripada mana-mana sumber buat sementara waktu**
-
-Jika kedua-dua kaedah pertama tidak berkesan dan anda mempercayai sumber aplikasi, cuba jalankan:
-
-```bash
-sudo spctl --master-disable
-```
-
-Kemudian buka Tetapan Sistem → Privasi & Keselamatan. Di bahagian Keselamatan, tetapkan “Benarkan aplikasi yang dimuat turun daripada” kepada “Mana-mana Sumber” jika sistem anda menyediakan pilihan tersebut, dan sahkan apabila diminta. Pilihan yang tersedia dan sokongan arahan mungkin berbeza mengikut versi macOS.
-
-Tindakan ini melonggarkan sekatan keselamatan untuk semua aplikasi. Selepas selesai, kami mengesyorkan agar tetapan dikembalikan kepada “App Store dan pembangun yang dikenal pasti”.
-
-</details>
-
-Untuk arahan lanjut, rujuk [Panduan Pengguna](https://qcn7xdsqgc4z.feishu.cn/docx/RXFqdgR2Xo0dXZxGfd0cZCGgnwf).
+Open `http://127.0.0.1:3000` once the server reports it started successfully.
 
 ---
 
@@ -407,17 +363,17 @@ Pasang Git, [Docker Engine](https://docs.docker.com/engine/install/) dan Docker 
 Klon kod sumber dan jalankan arahan berikut dalam direktori akar repositori:
 
 ```sh
-git clone https://github.com/HBAI-Ltd/Toonflow-app.git
-cd Toonflow-app
+git clone https://github.com/tomatoparkdao/OmniAiLab-Studio.git
+cd OmniAiLab-Studio
 docker compose up -d --build
 ```
 
 Binaan pertama memasang kebergantungan dan membina nod, alat, Web serta Server yang disertakan. Selepas perkhidmatan bermula, buka `http://127.0.0.1:3000`. Untuk hos jauh, gunakan terowong SSH seperti yang diterangkan dalam “Akses dan Data” di bawah. Permulaan pertama menyediakan pemalam yang disertakan dan direktori kerja `myProject`.
 
-Tetapan, pemalam dan fail projek disimpan dalam volum bernama Docker `toonflowData`, yang dilekapkan pada `/app/data/` di dalam kontena. Nama sebenar volum merangkumi awalan projek Compose. Data anda kekal apabila kontena dihentikan atau dibina semula. **Jangan gunakan `docker compose down -v`: arahan ini memadamkan volum data.**
+Tetapan, pemalam dan fail projek disimpan dalam volum bernama Docker `omniflowData`, yang dilekapkan pada `/app/data/` di dalam kontena. Nama sebenar volum merangkumi awalan projek Compose. Data anda kekal apabila kontena dihentikan atau dibina semula. **Jangan gunakan `docker compose down -v`: arahan ini memadamkan volum data.**
 
 ```sh
-docker compose logs -f toonflow  # View logs
+docker compose logs -f omniflow  # View logs
 docker compose stop             # Stop the service
 docker compose start            # Start it again
 docker compose down             # Remove containers, retaining the data volume
@@ -426,58 +382,19 @@ docker compose down             # Remove containers, retaining the data volume
 Untuk menambah direktori projek, klik “Folder Baharu” dalam dialog “Pilih Direktori Kerja Pelayan”. Dialog ini turut menyokong penamaan semula dan pemadaman fail serta folder. Sebagai alternatif, cipta direktori melalui baris arahan semasa perkhidmatan sedang berjalan:
 
 ```sh
-docker compose exec toonflow mkdir -p /app/data/workspaces/newProject
+docker compose exec omniflow mkdir -p /app/data/workspaces/newProject
 ```
 
 Untuk membuat sandaran, hentikan perkhidmatan dahulu, salin data dan kemudian mulakan semula perkhidmatan:
 
 ```sh
 docker compose stop
-docker compose cp toonflow:/app/data ./toonflowBackup
+docker compose cp omniflow:/app/data ./omniflowBackup
 docker compose start
 ```
 
 </details>
-
----
-
-### 4.3 Pemasangan Pelayan
-
-Gunakan pilihan ini untuk menjalankan Web dan Server terus pada pelayan Linux. Contoh di bawah menggunakan Ubuntu / Debian serta versi yang ditetapkan oleh projek, [Bun 1.4.5](https://bun.sh/docs/installation).
-
-<details>
-<summary><strong>Paparkan langkah pemasangan pelayan</strong></summary>
-
-Pasang persekitaran masa jalan:
-
-```sh
-sudo apt-get update
-sudo apt-get install -y git curl unzip ffmpeg
-curl -fsSL https://bun.com/install | bash -s "bun-v1.4.5"
-export PATH="$HOME/.bun/bin:$PATH"
-bun --version
-```
-
-Klon kod sumber dan mulakan perkhidmatan:
-
-```sh
-git clone https://github.com/HBAI-Ltd/Toonflow-app.git
-cd Toonflow-app
-bun install --frozen-lockfile
-
-# Build bundled nodes, tools, Web, and Server
-bun run build:server
-mkdir -p data/workspaces/myProject
-bun run start:server
-```
-
-Apabila anda melihat “服务启动成功” (perkhidmatan berjaya dimulakan), buka `http://127.0.0.1:3000` pada pelayan itu sendiri. Arahan di atas berjalan di latar depan; tekan `Ctrl+C` untuk menghentikannya. Untuk permulaan automatik ketika but dan pengurusan proses, rujuk [panduan penggunaan systemd oleh Bun](https://bun.sh/guides/ecosystem/systemd). Tetapkan direktori kerja kepada direktori repositori, dan arahan mula kepada laluan mutlak Bun diikuti oleh `run start:server`. Jalankannya sebagai pengguna yang mempunyai kebenaran membaca dan menulis dalam direktori tersebut.
-
-</details>
-
----
-
-### 4.4 Akses dan Data
+### 4.3 Akses dan Data
 
 - Perkhidmatan ini kini menggunakan port tetap `3000`. Antara muka web dan API tidak mempunyai pengesahan log masuk yang berasingan. Untuk pemasangan pelayan, hadkan akses ke port `3000` melalui tembok api atau kumpulan keselamatan. Akses awam memerlukan proksi songsang dengan pengesahan.
 - Untuk akses jauh peribadi, jalankan `ssh -N -L 3000:127.0.0.1:3000 username@server-address` pada komputer anda sendiri. Kekalkan sambungan, kemudian lawati `http://127.0.0.1:3000`. Anda tidak perlu membuka port `3000` pelayan kepada internet awam.
@@ -486,54 +403,17 @@ Apabila anda melihat “服务启动成功” (perkhidmatan berjaya dimulakan), 
 
 ---
 
-### 4.5 Pemasangan di Awan
+### 4.4 Pemasangan di Awan
 
-Rakan kongsi kami [AI Galaxy (智星云)](https://www.ai-galaxy.com/) menyediakan imej komersial Toonflow yang mendapat kebenaran rasmi, lengkap dengan persekitaran sedia guna. Untuk arahan, rujuk [panduan bergambar pemasangan imej](https://mp.weixin.qq.com/s/lq9X1ovQ1_TKeXMOLgicKg?scene=1).
-
----
-
-## 5. 🎬 Contoh Karya
-
-<a id="works"></a>
-
-### Drama Popular di Hongguo
-
-🔥 Drama pendek yang dibina berasaskan Toonflow telah mencapai jutaan, puluhan juta hingga lebih 100 juta tontonan di Hongguo.
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/71164bdf-6abe-42d1-b38f-efd270056033" alt="Drama pendek 《悍妻进门，扶起一屋软骨头》 berasaskan Toonflow: 3.5 bilion tontonan di Hongguo, 5 bilion di semua platform" width="100%" />
-</p>
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/2f94bc21-c261-4933-903f-7c7150defb6f" alt="Poster drama pendek berasaskan Toonflow dengan jutaan hingga lebih 100 juta tontonan di Hongguo" width="100%" />
-</p>
-
-### Video iklan
-
-<table>
-  <tr>
-    <td width="50%"><video src="https://github.com/user-attachments/assets/fccf8b46-b8ec-46cb-9574-9273cd1ee9e4" controls width="100%"></video></td>
-    <td width="50%"><video src="https://github.com/user-attachments/assets/b345905e-601f-43be-83a5-305f97a29e44" controls width="100%"></video></td>
-  </tr>
-  <tr>
-    <td width="50%"><video src="https://github.com/user-attachments/assets/fc5880aa-6b9c-4717-af0e-e51f15c4fdc6" controls width="100%"></video></td>
-    <td width="50%"><video src="https://github.com/user-attachments/assets/0816e794-f07d-4bc3-89cd-69c67566c3a6" controls width="100%"></video></td>
-  </tr>
-</table>
-
-### Contoh drama pendek
-
-https://github.com/user-attachments/assets/2d9fddac-dfdf-4640-b030-b09d7f7287e9
-
-Video demo ialah versi 480p yang dimampatkan.
+Rakan kongsi kami [AI Galaxy (智星云)](https://www.ai-galaxy.com/) menyediakan imej komersial Omniflow yang mendapat kebenaran rasmi, lengkap dengan persekitaran sedia guna. Untuk arahan, rujuk [panduan bergambar pemasangan imej](https://mp.weixin.qq.com/s/lq9X1ovQ1_TKeXMOLgicKg?scene=1).
 
 ---
 
-## 6. 👨‍👩‍👧‍👦 Komuniti WeChat
+## 5. 👨‍👩‍👧‍👦 Komuniti WeChat
 
 Imbas kod QR untuk menghubungi pembantu jemputan kumpulan:
 
-<img src="../images/qr.png" alt="Kod QR komuniti Toonflow" height="400"/>
+<img src="../images/qr.png" alt="Kod QR komuniti Omniflow" height="400"/>
 
 Anda juga boleh mengklik ikon untuk menyertai Discord:
 
@@ -543,23 +423,23 @@ Atau gunakan pautan jemputan: [https://discord.gg/HEjKmpNpAZ](https://discord.gg
 
 ---
 
-## 7. 💌 Hubungi Kami
+## 6. 💌 Hubungi Kami
 
-📧 E-mel: [ltlctools@outlook.com](mailto:ltlctools@outlook.com?subject=Toonflow咨询)
+📧 E-mel: [ltlctools@outlook.com](mailto:ltlctools@outlook.com?subject=Omniflow咨询)
 
 ---
 
-## 8. 📜 Lesen Sumber Terbuka
+## 7. 📜 Lesen Sumber Terbuka
 
-Toonflow dilesenkan di bawah [MIT License](../../LICENSE). Kebergantungan dan aset pihak ketiga kekal tertakluk pada lesen serta notis hak cipta masing-masing.
+Omniflow dilesenkan di bawah [MIT License](../../LICENSE). Kebergantungan dan aset pihak ketiga kekal tertakluk pada lesen serta notis hak cipta masing-masing.
 
-[![Sejarah Bintang Toonflow](https://api.star-history.com/svg?repos=HBAI-Ltd/Toonflow-app&type=Date)](https://www.star-history.com/#HBAI-Ltd/Toonflow-app&Date)
+[![Sejarah Bintang Omniflow](https://api.star-history.com/svg?repos=tomatoparkdao/OmniAiLab-Studio&type=Date)](https://www.star-history.com/#tomatoparkdao/OmniAiLab-Studio&Date)
 
 > **Klausa tiada kuat kuasa kebelakangan**: Pengguna yang menggunakan versi sebelum v1.0.8 di bawah AGPL-3.0 kekal tertakluk pada AGPL-3.0. Versi v1.0.8 hingga v1.1.8 kekal tertakluk pada Apache-2.0 dan perjanjian tambahannya. Perubahan lesen ini tidak terpakai kepada pengguna tersebut.
 
 ---
 
-## 9. 🙏 Penghargaan
+## 8. 🙏 Penghargaan
 
 - **Rakan kongsi**: 算能云, Tencent Hunyuan 3D dan AI Galaxy (智星云).
 - **Penyumbang projek**: Terima kasih kepada semua yang menyumbang kod, menambah baik dokumentasi, berkongsi pemalam dan membantu menyelesaikan masalah.
@@ -576,4 +456,4 @@ Hak Cipta © 2026 北京爱阿科技有限公司
 
 </div>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=90&section=footer" alt="Pengaki Toonflow" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=90&section=footer" alt="Pengaki Omniflow" width="100%" />
