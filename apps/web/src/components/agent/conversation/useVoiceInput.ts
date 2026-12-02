@@ -15,11 +15,12 @@ export default function useVoiceInput(options: {
   const voiceState = ref<BrowserAsrState>("idle");
   const voiceText = ref("");
   const voiceLevel = ref(0);
-  const voiceActive = computed(() => voiceState.value !== "idle");
+  const voiceActive = computed(() => voiceState.value !== "idle" || voicePending);
   const voiceButtonLabel = computed(() => !voiceSupported ? "当前浏览器不支持原生语音识别" : voiceActive.value ? "取消语音输入" : "长按输入框语音输入，也可点击开始");
   let voiceAsr: ReturnType<typeof createBrowserAsr> | undefined;
   let voicePress: { pointerId: number; x: number; y: number; timer: number } | undefined;
   let voiceFinalText = "";
+  let voicePending = false;
   let meterRun = 0;
   let meterFrame = 0;
   let meterStream: MediaStream | undefined;
@@ -122,6 +123,7 @@ export default function useVoiceInput(options: {
     stopVoiceMeter();
     const asr = voiceAsr;
     voiceAsr = undefined;
+    voicePending = false;
     voiceState.value = "idle";
     voiceText.value = "";
     voiceFinalText = "";
@@ -140,24 +142,27 @@ export default function useVoiceInput(options: {
       ElMessage.warning("当前浏览器或 WebView 不支持原生语音识别，无法使用语音输入，请改用文字输入。");
       return;
     }
-    try {
-      let position = { ...instance.getCurrentNode() };
-      const selection = window.getSelection();
-      if (selection?.focusNode && instance.chatElement.richText.contains(selection.focusNode)) {
-        for (const line of instance.chatEditor.NODES) for (const tag of line.children) {
-          if ((tag.type !== "Write" && tag.type !== "Input") || !tag.$el.contains(selection.focusNode)) continue;
-          const range = document.createRange();
-          range.selectNodeContents(tag.$el);
-          range.setEnd(selection.focusNode, selection.focusOffset);
-          position = { node: selection.focusNode, instance: tag, offset: range.toString().length };
-        }
+    // 上一段识别还在收尾（stopping）时再点语音：直接接管，避免旧回调把刚回填的文字又清掉。
+    const previous = voiceAsr;
+    if (previous) {
+      voiceAsr = undefined;
+      voiceState.value = "idle";
+      voiceText.value = "";
+      voiceFinalText = "";
+      stopVoiceMeter();
+      try {
+        previous.destroy();
+      } catch (error) {
+        console.warn("关闭上一次语音识别失败", error);
       }
+    }
+    try {
       const asr = createBrowserAsr({
         lang: "zh-CN",
         continuous: true,
         onStateChange(state) {
           if (voiceAsr !== asr || state === "destroyed") return;
-          if (state === "idle") void finishVoiceInput(asr, instance, position);
+          if (state === "idle") void finishVoiceInput(asr, instance);
           else voiceState.value = state;
         },
         onResult({ text, finalText }) {
@@ -181,6 +186,7 @@ export default function useVoiceInput(options: {
         },
       });
       voiceAsr = asr;
+      voicePending = false;
       voiceText.value = "";
       voiceFinalText = "";
       options.onStart();
@@ -192,18 +198,26 @@ export default function useVoiceInput(options: {
     }
   }
 
-  async function finishVoiceInput(asr: ReturnType<typeof createBrowserAsr>, instance: xSender, position: ReturnType<xSender["getCurrentNode"]>) {
+  async function finishVoiceInput(asr: ReturnType<typeof createBrowserAsr>, instance: xSender) {
     const text = voiceFinalText;
+    const reply = text.trim().length > 0;
+    voicePending = true;
     stopVoiceMeter();
     clearVoicePress();
+    // 结束说话后必须立刻把输入框解锁回可编辑并抢回焦点：x-sender 只依据选区所在节点
+    // 决定写入目标（markCursorWrite/markLastType），拿不到焦点时 setText 会静默丢弃文字。
+    instance.enable();
     voiceState.value = "stopping";
     try {
       asr.destroy();
-      if (!text || options.getSender() !== instance || !options.active() || options.disabled()) return;
-      instance.enable();
-      if (instance.chatElement.richText.contains(position.instance.$el)) position.instance.focus(Math.min(position.offset, position.instance.$el.textContent?.length ?? 0));
-      else instance.focus("last");
-      await instance.setText(text);
+      if (!reply || options.getSender() !== instance || !options.active() || options.disabled()) return;
+      if (!instance.chatElement.richText.contains(window.getSelection()?.focusNode ?? null)) instance.focus("last");
+      const model = instance.getModel();
+      const node = { type: "Write" as const, text };
+      if (model.length <= 1) model[0] = [node, ...model[0]];
+      else model.push([node]);
+      await instance.reset({ clearHistory: false, chatNode: model });
+      if (options.getSender() === instance && options.active() && !options.disabled()) instance.focus("last");
     } catch (error) {
       ElMessage.error(error instanceof Error ? error.message : "语音文字回填失败，未能将识别结果填入输入框。");
     } finally {
@@ -211,6 +225,7 @@ export default function useVoiceInput(options: {
         voiceAsr = undefined;
         voiceText.value = "";
         voiceFinalText = "";
+        voicePending = false;
         voiceState.value = "idle";
       }
     }
@@ -235,5 +250,5 @@ export default function useVoiceInput(options: {
     document.removeEventListener("visibilitychange", cancelVoiceInput);
   });
 
-  return { voiceSupported, voiceState, voiceText, voiceActive, voiceButtonLabel, voiceLevel, armVoiceInput, startVoiceInput, stopVoiceInput, clearVoicePress, cancelVoiceInput };
+  return { voiceSupported, voiceState, voiceText, voiceActive, voicePending, voiceButtonLabel, voiceLevel, armVoiceInput, startVoiceInput, stopVoiceInput, clearVoicePress, cancelVoiceInput };
 }
