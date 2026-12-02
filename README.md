@@ -75,7 +75,7 @@
   <a href="https://atomgit.com/tomatoparkdao/OmniAiLab-Studio">
     <img src="https://img.shields.io/badge/AtomGit-G--Star%20No.540-FF6B35?style=for-the-badge&logo=git&logoColor=white" alt="AtomGit G-Star No.540" />
   </a>
-  <a href="https://discord.gg/HEjKmpNpAZ">
+  <a href="https://discord.com/invite/vdgTEpXMh3">
     <img src="https://img.shields.io/badge/Discord-Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" />
   </a>
 </p>
@@ -128,23 +128,6 @@
 Omniflow 是免费开源的 AI 短剧、AI 漫剧与 AI 视频创作工具：无限画布写剧本分镜，3D 白模预演搭景排机位，按镜头生成视频，可本地部署。<br />
 <sub>Open-source AI short drama &amp; comic video studio · infinite canvas · 3D previs · AI video generation</sub>
 
-</div>
-
-<div align="center">
-  <table>
-    <tr>
-      <td width="50%" align="center">
-        <a href="./docs/images/gStar.png">
-          <img src="./docs/images/gStar.png" alt="Omniflow AtomGit G-Star 认证证书 No.540" width="100%" />
-        </a>
-      </td>
-      <td width="50%" align="center">
-        <a href="./docs/images/gvp.jpg">
-          <img src="./docs/images/gvp.jpg" alt="Omniflow Gitee GVP 认证证书" width="100%" />
-        </a>
-      </td>
-    </tr>
-  </table>
 </div>
 
 <p align="center">
@@ -419,29 +402,23 @@ docker compose start
 
 ---
 
-### 4.4 云平台部署
+## 5. 👨‍👩‍👧‍👦 交流社群
 
-合作平台 [智星云](https://www.ai-galaxy.com/) 提供官方授权的 Omniflow 商用镜像，可直接使用预装环境。具体步骤见 [镜像部署图文教程](https://mp.weixin.qq.com/s/lq9X1ovQ1_TKeXMOLgicKg?scene=1)。
+微信交流群小助手：
 
----
-
-## 5. 👨‍👩‍👧‍👦 微信交流群
-
-拉群小助手:
-
-<img src="./docs/images/qr.png" alt="Omniflow QR" height="400"/>
+<img src="./docs/images/qr.png" alt="Omniflow 微信交流群二维码" height="400"/>
 
 也可以点击图标加入 Discord：
 
-[![Join our Discord](https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/67d00cf7266d2c75571aebde_Example.svg)](https://discord.gg/HEjKmpNpAZ)
+[![Join our Discord](https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/67d00cf7266d2c75571aebde_Example.svg)](https://discord.com/invite/vdgTEpXMh3)
 
-或点击邀请链接：[https://discord.gg/HEjKmpNpAZ](https://discord.gg/HEjKmpNpAZ)
+或点击邀请链接：[https://discord.com/invite/vdgTEpXMh3](https://discord.com/invite/vdgTEpXMh3)
 
 ---
 
 ## 6. 💌 联系我们
 
-📧 邮箱：[ltlctools@outlook.com](mailto:ltlctools@outlook.com?subject=Omniflow咨询)
+📧 邮箱：[omniailabx@gmail.com](mailto:omniailabx@gmail.com?subject=Omniflow咨询)
 
 ---
 
@@ -457,18 +434,17 @@ Omniflow 采用 [MIT 许可证](./LICENSE)。第三方依赖和素材遵循各�
 
 ## 8. 🙏 致谢
 
-- **合作伙伴**：算能云、腾讯混元 3D、智星云。
+- **合作伙伴**：算能云、腾讯混元 3D。
 - **项目贡献者**：感谢参与代码开发、文档完善、插件分享和问题排查的所有贡献者。
 - **社区用户**：感谢持续提供反馈、分享创作成果并支持项目发展的所有用户。
 
-仰起脸笑的像满月：贡献 Codex 20x 开发算力。
-西安中星数字智能科技有限公司：贡献苹果证书签名。
+OmniAiLab：贡献开发算力与项目维护。
 
 <p align="center"><sub>Free code signing provided by <a href="https://signpath.io/">SignPath.io</a>, certificate by <a href="https://signpath.org/">SignPath Foundation</a>.</sub></p>
 
 <div align="center">
 
-Copyright © 2026 北京爱阿科技有限公司
+Copyright © 2026 OmniAiLab
 
 </div>
 
