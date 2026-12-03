@@ -1,5 +1,6 @@
 import { dlopen, ptr, toArrayBuffer, type Pointer } from "bun:ffi";
 import { createSplashPlayer } from "./splashPlayer";
+import { resolve } from "node:path";
 
 export function showWindowsSplash(assetDir: string, onClose: () => void) {
   const user32 = dlopen("user32.dll", {
@@ -7,6 +8,8 @@ export function showWindowsSplash(assetDir: string, onClose: () => void) {
     GetDpiForWindow: { args: ["u64"], returns: "u32" },
     GetSystemMetrics: { args: ["i32"], returns: "i32" },
     SetWindowPos: { args: ["u64", "u64", "i32", "i32", "i32", "i32", "u32"], returns: "i32" },
+    LoadImageW: { args: ["u64", "ptr", "u32", "i32", "i32", "u32"], returns: "u64" },
+    SendMessageW: { args: ["u64", "u32", "u64", "u64"], returns: "u64" },
     UpdateLayeredWindow: { args: ["u64", "u64", "ptr", "ptr", "u64", "ptr", "u32", "ptr", "u32"], returns: "i32" },
     PeekMessageW: { args: ["ptr", "u64", "u32", "u32", "u32"], returns: "i32" },
     TranslateMessage: { args: ["ptr"], returns: "i32" },
@@ -28,6 +31,13 @@ export function showWindowsSplash(assetDir: string, onClose: () => void) {
   // ACT: 固定主显示器上的 Windows x64 原生动画窗口；不创建第二个 WebView。
   // WS_EX_LAYERED | WS_EX_APPWINDOW + WS_POPUP | WS_SYSMENU：透明无边框，任务栏保留关闭入口。
   const window = native.CreateWindowExW(0xc0000, ptr(dialogClass), ptr(windowTitle), 0x80080000, 0, 0, 400, 160, 0, 0, 0, null);
+  const iconPath = Buffer.from(`${resolve(assetDir, "../desktop-icon-v2.ico")}\0`, "utf16le");
+  const smallIcon = native.LoadImageW(0, ptr(iconPath), 1, native.GetSystemMetrics(49), native.GetSystemMetrics(50), 0x10);
+  const bigIcon = native.LoadImageW(0, ptr(iconPath), 1, native.GetSystemMetrics(11), native.GetSystemMetrics(12), 0x10);
+  if (window) {
+    if (smallIcon) native.SendMessageW(window, 0x80, 0, smallIcon);
+    if (bigIcon) native.SendMessageW(window, 0x80, 1, bigIcon);
+  }
   let player: ReturnType<typeof createSplashPlayer> | undefined;
   let messageTimer: ReturnType<typeof setInterval> | undefined;
   let dc = 0n;
@@ -44,6 +54,8 @@ export function showWindowsSplash(assetDir: string, onClose: () => void) {
     player?.close();
     if (previousBitmap) gdi32.symbols.SelectObject(dc, previousBitmap);
     if (bitmap) gdi32.symbols.DeleteObject(bitmap);
+    if (smallIcon) gdi32.symbols.DeleteObject(smallIcon);
+    if (bigIcon) gdi32.symbols.DeleteObject(bigIcon);
     if (dc) gdi32.symbols.DeleteDC(dc);
     if (window && native.IsWindow(window)) native.DestroyWindow(window);
     user32.close();
