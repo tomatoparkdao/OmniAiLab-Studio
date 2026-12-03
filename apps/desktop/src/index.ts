@@ -119,9 +119,12 @@ async function start() {
   try {
     // 用户数据与安装目录分离：Linux 使用 XDG，Windows 使用用户级 LocalAppData，macOS 保留原位置。
     const installDirectory = resolve(PATHS.RESOURCES_FOLDER, process.platform === "darwin" ? "../../.." : "../..");
+    const windowsUserData = process.env.LOCALAPPDATA
+      ? resolve(process.env.LOCALAPPDATA, "Omniflow/data")
+      : resolve(homedir(), "AppData/Local/Omniflow/data");
     const dataDirectory = process.env.TOONFLOW_DATA_DIR ?? (process.platform === "linux"
       ? resolve(Utils.paths.appData, "toonflow/data")
-      : process.platform === "win32" ? resolve(Utils.paths.appData, "omniflow/data")
+      : process.platform === "win32" ? windowsUserData
       : resolve(installDirectory, "data"));
     // ACT: 先显示原生动画，再加载服务，避免初始化期间没有反馈。
     const startupSettings = await file(resolve(dataDirectory, "settings.json")).json().catch((error) => {
