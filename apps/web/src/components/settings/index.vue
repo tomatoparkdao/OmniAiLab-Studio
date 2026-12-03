@@ -8,12 +8,10 @@
             class="settingsItem"
             type="button"
             :title="item.label"
-            :aria-label="item.id === 'about' && hasDesktopUpdate ? `${item.label}，有新版本可用` : item.label"
+            :aria-label="item.label"
             :aria-pressed="activePanel.id === item.id"
             @click="activePanel = item">
-            <el-badge class="panelIcon" isDot :hidden="item.id !== 'about' || !hasDesktopUpdate">
-              <component :is="item.icon" :size="18" aria-hidden="true" />
-            </el-badge>
+            <span class="panelIcon"><component :is="item.icon" :size="18" aria-hidden="true" /></span>
             <span class="itemLabel">{{ item.label }}</span>
           </button>
         </template>
@@ -43,7 +41,6 @@ import { translate } from "@toonflow/i18n/vue";
 import { computed, defineAsyncComponent, shallowRef, watch } from "vue";
 import userAccount from "@toonflow/multi-tenant-user-web/account";
 import providerCostSettings from "./panels/mediaModel/providerCostSettings.vue";
-import { hasDesktopUpdate } from "@/stores/desktopUpdate";
 import { multiTenantEnabled } from "@/stores/settings";
 import { currentUser, publicWeb } from "@/stores/multiTenant";
 import http from "@/lib/http";
