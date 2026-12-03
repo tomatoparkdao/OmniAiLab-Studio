@@ -236,3 +236,35 @@ apps/server/
 - 不新增测试框架、测试专用依赖、package scripts 中的测试或自检命令，以及 CI 自动测试入口。不把检查、依赖安装和环境准备隐式绑定到开发、构建或其他命令。
 - 开发时可按当前任务显式执行已有的 `typecheck`、构建和必要的手动验证，但不因此新增或保留测试代码；验证结果如实说明，不把编译通过当成功能测试通过。
 - **运行时业务校验必须保留。** 入参校验、权限与路径边界、文件冲突保护、更新检查、安装环境检测和产品调试功能不属于测试模块，不能因为名称包含 `check`、`assert` 或 `debug` 就删除。
+# Omniflow Windows Desktop Stable Baseline
+
+The locally verified stable development baseline is Git commit `abba26c000d1d192dfb96c85f8a9d6dc100c1adf` (`fix(desktop): persist user data beside installation`). Do not reset or roll back this baseline wholesale; preserve its fixes when changing desktop behavior.
+
+## Runtime and user data
+
+- The permanent Windows runtime is installed at `F:\Omniflow`. The desktop shortcut `C:\Users\alienware\Desktop\Omniflow.lnk` targets `F:\Omniflow\Resources\app\startupLauncher.exe` and uses `F:\Omniflow\Resources\app` as its working directory.
+- The per-install persistent data root is `<actual install root>\data`, dynamically resolved by `startupLauncher.exe` and passed to the app as `TOONFLOW_DATA_DIR`. `apps/desktop/src/index.ts` honors this explicit path and resolves its install root at runtime. Never default Windows business data to AppData or a build directory.
+- Keep program files and persistent data separate in build/deployment workflows. Build output is temporary. Never clean, overwrite, replace, or package the runtime `data` directory. Client distribution archives must exclude personal data, API keys, user plugins, histories, and caches; a fresh install initializes its own data directory.
+- Preserve original project/media paths (including projects on other drives). Do not copy or migrate browser profiles wholesale. Back up data before any migration and validate the copy before switching paths. Never expose API keys in logs or reports.
+- Before rebuilding or replacing a runtime, make a complete backup outside `build` and outside the runtime root, including the current runnable client and shortcut configuration. Preserve the old runtime until the replacement is verified.
+
+## Verified desktop behavior to preserve
+
+- Native Windows launch uses the packaged `startupLauncher.exe`; do not bypass it or point the desktop shortcut into `build`.
+- Preserve the Omniflow startup animation, dark WebView background (no white flash), native Omniflow title, rounded taskbar icon initialization (no Bun icon flash or duplicate taskbar entry), and suppression of the update notes dialog, Home “新版” button, and About red dot.
+- Do not modify shared/public logos or user data to change desktop branding. Keep existing Bun/Electrobun/Hutch toolchains and lockfiles intact.
+- Do not reinstall dependencies or rebuild unless required and authorized by the active task. Never push to GitHub unless explicitly requested.
+
+## Release and verification workflow
+
+1. Inspect `git status`, current runtime path, shortcut target/arguments/working directory, launcher environment, and data location. Treat an open user-reported faulty window as a live forensic target; do not close it without explicit direction.
+2. Back up the entire current runnable runtime and personal data outside build directories before building or packaging. Record the backup path and verify expected files exist.
+3. Build only into the repository build workspace; assemble the result into a separate permanent runtime directory without copying or clearing its `data` folder. Exclude personal `data` from customer releases.
+4. Ensure the launcher dynamically sets `TOONFLOW_DATA_DIR` to its actual installation root's `data` folder before starting the app. Avoid machine-specific drive letters or usernames in source/configuration.
+5. Validate through the actual Windows desktop shortcut. Verify project names, provider IDs, skills, and UI visibility without printing keys. Confirm app processes and service path belong to the permanent runtime, then close/relaunch as needed to validate persistence. Preserve splash, dark startup, and taskbar branding.
+6. Commit only intended source/docs changes. Keep backups and personal data untracked and never push unless asked.
+
+## Project artifact location policy
+
+- Store all project-related archives, backups, caches, temporary files, downloaded resources, test files, and build outputs under `F:\Codex项目\OMNIAILAB画布`, organized by purpose (for example `_archives`, `_cache`, `_tmp`, `_downloads`, `_test-artifacts`, and repository `build`). Do not proactively place project artifacts on `C:` without the user's explicit authorization.
+- This policy does not move or alter the permanent runtime `F:\Omniflow` or its `data` directory. Keep the runtime and project work area distinct.
