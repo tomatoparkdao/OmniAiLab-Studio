@@ -7,7 +7,12 @@ import { pluginI18n } from "@toonflow/i18n/plugin";
 import { localModelDefinitionsSchema, mergeLocalModelDeclarations, type LocalModelDefinition } from "@toonflow/plugin-server/localModels";
 import type { Rule } from "@form-create/element-ui";
 import { z } from "zod";
+import ts from "typescript";
+import { registerTS } from "vue/compiler-sfc";
 import postcssConfig from "../../postcss.config.ts";
+
+// ACT: 根 TypeScript 7 不再提供 Vue 类型解析依赖的编译器 API，构建使用本包已有的 TypeScript 6。
+registerTS(() => ts);
 
 const tiptapGlobals = {
   "@tiptap/core": "toonflowTiptapHost.core",
@@ -65,10 +70,13 @@ export function createNodeConfig(config: NodeConfig, configUrl: string, options:
     css: { postcss: postcssConfig },
     plugins: [
       pluginI18n(root),
-      vue({ features: {
-        // 每个节点都独立构建，同名相对路径的组件在同一张画布上也要隔离样式。
-        componentIdGenerator: (path, source, isProduction, getHash) => getHash(`node:${nodeName}/${path}${isProduction ? source : ""}`),
-      } }),
+      vue({
+        script: { fs: ts.sys },
+        features: {
+          // 每个节点都独立构建，同名相对路径的组件在同一张画布上也要隔离样式。
+          componentIdGenerator: (path, source, isProduction, getHash) => getHash(`node:${nodeName}/${path}${isProduction ? source : ""}`),
+        },
+      }),
       {
         name: "syncNodeFile",
         enforce: "post",

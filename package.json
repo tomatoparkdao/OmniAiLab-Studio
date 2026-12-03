@@ -32,6 +32,7 @@
     "dev": "bun run --filter '@toonflow/web' --filter '@toonflow/server' dev",
     "dev:web": "bun run --filter '@toonflow/web' dev",
     "dev:server": "bun run --filter '@toonflow/server' dev",
+    "dev:desktop": "bun run --filter '@toonflow/desktop' dev",
     "dev:plugins": "NODE_ENV=dev bun run --filter './packages/tools/*' --filter './packages/nodes/*' --filter './packages/ext/*' build",
     "dev:updateServer": "bun run --filter '@toonflow/updateServer' dev",
     "start:updateServer": "bun run --filter '@toonflow/updateServer' start",
@@ -45,7 +46,10 @@
     "build:mcp": "bun run --filter '@toonflow/mcp' build",
     "build:teams": "NODE_ENV=production bun run --filter './packages/teams/*' build",
     "typecheck": "bun run --filter '@toonflow/*' typecheck",
-    "build:tools": "bun -e \"import { rmSync } from '@toonflow/file'; import { resolve } from 'node:path'; rmSync(resolve('build/tools'), { recursive: true, force: true });\" && NODE_ENV=production bun run --filter './packages/tools/*' build"
+    "build:tools": "bun -e \"import { rmSync } from '@toonflow/file'; import { resolve } from 'node:path'; rmSync(resolve('build/tools'), { recursive: true, force: true });\" && NODE_ENV=production bun run --filter './packages/tools/*' build",
+    "build:desktop": "bun run --cwd apps/desktop build",
+    "package:desktop": "bun run --cwd apps/desktop package",
+    "release:desktop": "bun run apps/desktop/scripts/release.ts"
   },
   "devDependencies": {
     "@toonflow/file": "workspace:*",

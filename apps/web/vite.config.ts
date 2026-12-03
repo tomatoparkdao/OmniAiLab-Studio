@@ -7,6 +7,11 @@ import { ElementPlusResolver } from "unplugin-vue-components/resolvers";
 import desktopConfig from "../../electrobun.config.ts";
 import postcssConfig from "../../postcss.config.ts";
 import { i18nPlugin } from "@toonflow/i18n/vite";
+import ts from "typescript";
+import { registerTS } from "vue/compiler-sfc";
+
+// ACT: 根 TypeScript 7 不再提供 Vue 类型解析依赖的编译器 API，构建使用本包已有的 TypeScript 6。
+registerTS(() => ts);
 
 const serverOrigin = `http://127.0.0.1:${process.env.TOONFLOW_SERVER_PORT || 3000}`;
 
@@ -53,7 +58,7 @@ export default defineConfig(({ command }) => ({
       },
     },
     i18nPlugin(),
-    vue(),
+    vue({ script: { fs: ts.sys } }),
     components({
       globsExclude: ["src/components/settings/panels/**/*Dialog.vue"],
       // ACT: 声明由开发服务生成，避免 dev 与 build 并行抢写同一源码文件。
