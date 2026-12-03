@@ -519,7 +519,7 @@ async function start() {
       isControlHeld = () => Boolean(native.GetAsyncKeyState(0x11) & 0x8000);
       const window = mainWindow.ptr;
       const dpi = native.GetDpiForWindow(window);
-      const iconPaths = ["window-icon.ico", "app.ico"].map(name => Buffer.from(`${resolve(PATHS.RESOURCES_FOLDER, name)}\0`, "utf16le"));
+      const iconPaths = ["window-icon.ico", "desktop-icon-v2.ico"].map(name => Buffer.from(`${resolve(PATHS.RESOURCES_FOLDER, name)}\0`, "utf16le"));
       // ICON_SMALL 使用独立 Omniflow 图标；ICON_BIG 保持构建产物原有 app.ico。
       const icons = [49, 11].map((metric, type) => native.LoadImageW(
         null, ptr(iconPaths[type]), 1, native.GetSystemMetricsForDpi(metric, dpi), native.GetSystemMetricsForDpi(metric + 1, dpi), 0x10,
