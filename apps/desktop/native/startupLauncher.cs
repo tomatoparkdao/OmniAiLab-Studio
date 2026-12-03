@@ -75,6 +75,14 @@ internal static class startupLauncher
             CreateNoWindow = !compatibility,
             WindowStyle = ProcessWindowStyle.Normal
         };
+        // 固定正式 Windows 客户端的数据根目录，避免 Explorer/Codex 环境变量差异
+        // 导致后端落到临时或开发目录；每台机器仍使用自己的 LOCALAPPDATA。
+        if (!compatibility)
+        {
+            string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            if (!String.IsNullOrWhiteSpace(localAppData))
+                options.EnvironmentVariables["TOONFLOW_DATA_DIR"] = Path.Combine(localAppData, "Omniflow", "data");
+        }
         if (compatibility)
             options.Arguments = "\"" + Path.GetFullPath(Path.Combine(bin, "../Resources/main.js")) + "\"";
         options.EnvironmentVariables.Remove("ELECTROBUN_LAUNCHER_PID");
