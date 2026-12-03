@@ -75,13 +75,12 @@ internal static class startupLauncher
             CreateNoWindow = !compatibility,
             WindowStyle = ProcessWindowStyle.Normal
         };
-        // 固定正式 Windows 客户端的数据根目录，避免 Explorer/Codex 环境变量差异
-        // 导致后端落到临时或开发目录；每台机器仍使用自己的 LOCALAPPDATA。
+        // 正式 Windows 客户端将用户数据放在实际安装根目录的 data 文件夹，
+        // 与便携版布局一致；安装根目录由启动器位置动态解析，不依赖盘符或用户名。
         if (!compatibility)
         {
-            string localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-            if (!String.IsNullOrWhiteSpace(localAppData))
-                options.EnvironmentVariables["TOONFLOW_DATA_DIR"] = Path.Combine(localAppData, "Omniflow", "data");
+            string installRoot = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "../.."));
+            options.EnvironmentVariables["TOONFLOW_DATA_DIR"] = Path.Combine(installRoot, "data");
         }
         if (compatibility)
             options.Arguments = "\"" + Path.GetFullPath(Path.Combine(bin, "../Resources/main.js")) + "\"";

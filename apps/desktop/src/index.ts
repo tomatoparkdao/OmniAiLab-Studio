@@ -119,13 +119,15 @@ async function start() {
   try {
     // 用户数据与安装目录分离：Linux 使用 XDG，Windows 使用用户级 LocalAppData，macOS 保留原位置。
     const installDirectory = resolve(PATHS.RESOURCES_FOLDER, process.platform === "darwin" ? "../../.." : "../..");
-    const windowsUserData = process.env.LOCALAPPDATA
-      ? resolve(process.env.LOCALAPPDATA, "Omniflow/data")
-      : resolve(homedir(), "AppData/Local/Omniflow/data");
+    // Keep per-install data beside the application on Windows, matching the
+    // portable Toonflow layout while still resolving the actual install root
+    // at runtime. A launcher-provided TOONFLOW_DATA_DIR remains authoritative
+    // for upgrades and explicitly selected data locations.
     const dataDirectory = process.env.TOONFLOW_DATA_DIR ?? (process.platform === "linux"
       ? resolve(Utils.paths.appData, "toonflow/data")
-      : process.platform === "win32" ? windowsUserData
       : resolve(installDirectory, "data"));
+    // 服务端配置模块在首次导入时读取 TOONFLOW_DATA_DIR；正式桌面端必须在导入前固定用户数据根目录。
+    process.env.TOONFLOW_DATA_DIR = dataDirectory;
     // ACT: 先显示原生动画，再加载服务，避免初始化期间没有反馈。
     const startupSettings = await file(resolve(dataDirectory, "settings.json")).json().catch((error) => {
       if (error.code !== "ENOENT") console.error("读取启动设置失败，使用默认启动动画：", error);
