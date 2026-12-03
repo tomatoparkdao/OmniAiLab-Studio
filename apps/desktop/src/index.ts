@@ -191,7 +191,7 @@ async function start() {
     const width = Math.min(1280, workArea.width - 64);
     const height = Math.min(960, workArea.height - 64);
     const mainWindow = new BrowserWindow({
-      title: "Toonflow",
+      title: "Omniflow",
       url: getMainWindowUrl(connection.port, connection.remote, connection.hostMode),
       navigationRules: JSON.stringify(getNavigationRules(connection.port)),
       // ACT: Windows SDK 未接管普通新窗口请求，在创建 WebView 弹窗前交给宿主。
@@ -236,7 +236,7 @@ async function start() {
           window.addEventListener("auxclick", openLink, true);
         })();
       `,
-      hidden: Boolean(splash),
+      hidden: true,
       frame: {
         width,
         height,
@@ -518,10 +518,10 @@ async function start() {
       isControlHeld = () => Boolean(native.GetAsyncKeyState(0x11) & 0x8000);
       const window = mainWindow.ptr;
       const dpi = native.GetDpiForWindow(window);
-      const iconPath = Buffer.from(`${resolve(PATHS.RESOURCES_FOLDER, "app.ico")}\0`, "utf16le");
-      // ICON_SMALL / ICON_BIG，各自使用当前窗口 DPI 对应的系统尺寸。
-      const icons = [49, 11].map((metric) => native.LoadImageW(
-        null, ptr(iconPath), 1, native.GetSystemMetricsForDpi(metric, dpi), native.GetSystemMetricsForDpi(metric + 1, dpi), 0x10,
+      const iconPaths = ["window-icon.ico", "app.ico"].map(name => Buffer.from(`${resolve(PATHS.RESOURCES_FOLDER, name)}\0`, "utf16le"));
+      // ICON_SMALL 使用独立 Omniflow 图标；ICON_BIG 保持构建产物原有 app.ico。
+      const icons = [49, 11].map((metric, type) => native.LoadImageW(
+        null, ptr(iconPaths[type]), 1, native.GetSystemMetricsForDpi(metric, dpi), native.GetSystemMetricsForDpi(metric + 1, dpi), 0x10,
       ));
       const closeIcons = () => {
         clearTimeout(navigationTimer);
@@ -534,6 +534,8 @@ async function start() {
       }
       icons.forEach((icon, type) => native.SendMessageW(window, 0x80, type, icon));
       mainWindow.on("close", closeIcons);
+      // 首次显示前完成原生图标设置；有启动画面时由 ready() 负责显示。
+      if (!splash) mainWindow.show();
     }
     mainWindow.on("close", () => {
       isClosing = true;
