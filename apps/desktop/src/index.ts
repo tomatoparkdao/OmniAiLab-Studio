@@ -137,7 +137,8 @@ async function start() {
       ]);
     }
     try {
-      if ((process.platform === "darwin" || process.platform === "win32" && process.arch === "x64")
+      // ACT: 桌面端禁用原生启动动画；保留启动设置读取与后续 ready() 初始化流程。
+      if (false && (process.platform === "darwin" || process.platform === "win32" && process.arch === "x64")
         && startupSettings?.settings?.ui?.startupAnimation !== false) {
         splash = await showNativeSplash(resolve(PATHS.VIEWS_FOLDER, "../startup"), () => {
           isClosing = true;
