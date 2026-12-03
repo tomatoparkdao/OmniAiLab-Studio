@@ -91,6 +91,9 @@ async function restoreInstallRegistration(installDirectory: string) {
 }
 
 async function start() {
+  if (process.platform === "win32") {
+    process.env.WEBVIEW2_DEFAULT_BACKGROUND_COLOR = "FF0E0E0E";
+  }
   let splash: Awaited<ReturnType<typeof showNativeSplash>> | undefined;
   let desktopConnection: Awaited<ReturnType<typeof import("./connection").default>> | undefined;
   let creationWindow: BrowserWindow | undefined;
@@ -138,7 +141,7 @@ async function start() {
     }
     try {
       // ACT: 桌面端禁用原生启动动画；保留启动设置读取与后续 ready() 初始化流程。
-      if (false && (process.platform === "darwin" || process.platform === "win32" && process.arch === "x64")
+      if ((process.platform === "darwin" || process.platform === "win32" && process.arch === "x64")
         && startupSettings?.settings?.ui?.startupAnimation !== false) {
         splash = await showNativeSplash(resolve(PATHS.VIEWS_FOLDER, "../startup"), () => {
           isClosing = true;
