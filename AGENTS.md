@@ -264,6 +264,13 @@ The locally verified stable development baseline is Git commit `abba26c000d1d192
 5. Validate through the actual Windows desktop shortcut. Verify project names, provider IDs, skills, and UI visibility without printing keys. Confirm app processes and service path belong to the permanent runtime, then close/relaunch as needed to validate persistence. Preserve splash, dark startup, and taskbar branding.
 6. Commit only intended source/docs changes. Keep backups and personal data untracked and never push unless asked.
 
+## Customer default Skills
+
+- Future customer Windows releases must preinstall these four customer-side Skills as independent files: `canvas`, `omniailab-ai-director`, `v118workflow`, and `workflow`.
+- Package only these four allowlisted Skill directories from the approved Skill source. Never copy the whole personal `F:\Omniflow\data\skills` directory or include other personal data, API keys, projects, histories, plugins, or caches.
+- Keep each Skill editable at `<actual install root>\data\skills\<skill-name>`; do not embed Skill files in the executable or overwrite them during upgrades.
+- Seed the defaults only when initializing a fresh customer data directory. An upgrade or installer rerun must preserve user edits and deletions and must not recreate a Skill the user removed.
+
 ## Project artifact location policy
 
 - Store all project-related archives, backups, caches, temporary files, downloaded resources, test files, and build outputs under `F:\Codex项目\OMNIAILAB画布`, organized by purpose (for example `_archives`, `_cache`, `_tmp`, `_downloads`, `_test-artifacts`, and repository `build`). Do not proactively place project artifacts on `C:` without the user's explicit authorization.
