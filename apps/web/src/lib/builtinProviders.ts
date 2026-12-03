@@ -4,6 +4,7 @@ import http from "@/lib/http";
 import type { CustomProvider } from "@/stores/settings";
 
 type BuiltinVendor = { id: string; name: string; description: string; updateTime: number; version?: string };
+const excludedBuiltinProviderIds = new Set(["apimart", "weimetaai"]);
 export type BuiltinLanguageProvider = CustomProvider & {
   readme?: string;
   rules?: Record<string, unknown>[];
@@ -41,8 +42,9 @@ export function useBuiltinProviders<T extends { id: string }>(kind: "language" |
       const data = await http<BuiltinVendor[]>({ method: "GET", url: "/api/providers/builtin/list", params: { kind }, signal: controller.signal });
       if (controller.signal.aborted) return;
       if (!Array.isArray(data)) throw new Error("供应商列表格式不正确");
-      vendors.value = data;
-      selectedProvider.value = data[0]?.id ?? "";
+      const availableVendors = data.filter(vendor => !excludedBuiltinProviderIds.has(vendor.id.toLowerCase()));
+      vendors.value = availableVendors;
+      selectedProvider.value = availableVendors[0]?.id ?? "";
     } catch (error) {
       if (!controller.signal.aborted) listError.value = error instanceof Error ? error.message : "获取供应商列表失败";
     } finally {
