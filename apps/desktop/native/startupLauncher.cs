@@ -77,11 +77,14 @@ internal static class startupLauncher
         };
         // 正式 Windows 客户端将用户数据放在实际安装根目录的 data 文件夹，
         // 与便携版布局一致；安装根目录由启动器位置动态解析，不依赖盘符或用户名。
-        if (!compatibility)
-        {
-            string installRoot = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "../.."));
-            options.EnvironmentVariables["TOONFLOW_DATA_DIR"] = Path.Combine(installRoot, "data");
-        }
+        string installRoot = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "../.."));
+        string parentRoot = Path.GetDirectoryName(installRoot);
+        // NSIS 将程序放在 app 子目录；只有安装标记存在时才采用其父目录。
+        if (String.Equals(Path.GetFileName(installRoot), "app", StringComparison.OrdinalIgnoreCase)
+            && !String.IsNullOrEmpty(parentRoot)
+            && File.Exists(Path.Combine(parentRoot, "toonflow.ini")))
+            installRoot = parentRoot;
+        options.EnvironmentVariables["TOONFLOW_DATA_DIR"] = Path.Combine(installRoot, "data");
         if (compatibility)
             options.Arguments = "\"" + Path.GetFullPath(Path.Combine(bin, "../Resources/main.js")) + "\"";
         options.EnvironmentVariables.Remove("ELECTROBUN_LAUNCHER_PID");

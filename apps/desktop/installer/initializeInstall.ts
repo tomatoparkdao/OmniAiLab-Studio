@@ -9,10 +9,16 @@ if (directories.length !== 3 || directories.some(directory => !isAbsolute(direct
 }
 const [installDirectory, desktopDirectory, programsDirectory] = directories as [string, string, string];
 const resourcesDirectory = join(installDirectory, "app", "Resources");
-const { identifier, name, channel } = await file(join(resourcesDirectory, "version.json")).json();
+const versionPath = join(resourcesDirectory, "version.json");
+const versionInfo = await file(versionPath).json();
+const { identifier, name, channel } = versionInfo;
 if (typeof identifier !== "string" || typeof name !== "string" || channel !== "stable") {
   throw new Error("应用安装信息无效，请重新构建安装包。");
 }
+
+// 客户安装包不连接 Toonflow 官方更新源；未来 Omniflow 更新源启用后再由发行流程显式设置。
+versionInfo.baseUrl = "";
+writeAtomicSync(versionPath, JSON.stringify(versionInfo));
 
 // ACT: 系统注册由 NSIS 负责；补齐 Electrobun 的记录，避免首次启动再次调用 PowerShell。
 // 保留真实更新助手和完整 manifest，不用占位文件跳过 SDK 检查。
@@ -23,8 +29,8 @@ writeAtomicSync(join(installDirectory, ".electrobun-uninstall.json"), JSON.strin
   identifier,
   name,
   channel,
-  desktop_shortcut: join(desktopDirectory, `${name}.lnk`),
-  start_menu_shortcut: join(programsDirectory, `${name}.lnk`),
+  desktop_shortcut: join(desktopDirectory, "Omniflow.lnk"),
+  start_menu_shortcut: join(programsDirectory, "Omniflow.lnk"),
   install_root_name: basename(installDirectory),
   data_path_versions: [1],
 }, null, 2));

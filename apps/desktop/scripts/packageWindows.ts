@@ -5,32 +5,52 @@ import { dirname, join, resolve } from "node:path";
 import desktopConfig from "../../../electrobun.config";
 import signWindows from "./signWindows";
 
-if (process.platform !== "win32" || !["x64", "arm64"].includes(process.arch)) {
-  throw new Error("NSIS 打包需要 Windows x64/arm64 环境。");
+if (process.platform !== "win32" || process.arch !== "x64") {
+  throw new Error("Omniflow 当前发行包仅支持 Windows x64。");
 }
 
 const projectDir = realpathSync(resolve(import.meta.dirname, "../../.."));
 process.chdir(projectDir);
 const nsisDir = resolve("build/desktop/nsis");
 const artifactDir = resolve(desktopConfig.build.artifactFolder);
-const installerName = `toonflow-${desktopConfig.app.version}${process.arch === "arm64" ? "-win-arm64" : ""}-Setup.exe`;
-const outputFile = join(artifactDir, installerName);
+const outputDir = resolve("..", "Omniflow安装包");
+const installerName = `Omniflow-${desktopConfig.app.version}-Setup.exe`;
+const outputFile = join(outputDir, installerName);
 const installerDir = resolve("apps/desktop/installer");
-const appIcon = resolve("packages/assets/logo.ico");
-const makensis = process.env.NSIS_PATH ?? "C:/Program Files (x86)/NSIS/makensis.exe";
+const appIcon = resolve("branding/desktop-icon-v2.ico");
+const makensis = process.env.NSIS_PATH ?? resolve("../_tools/NSIS/nsis-3.13/makensis.exe");
 const csc = join(process.env.WINDIR!, "Microsoft.NET/Framework64/v4.0.30319/csc.exe");
-const helperPlatform = `/platform:${process.arch === "arm64" ? "anycpu" : "x64"}`;
+const helperPlatform = "/platform:x64";
 const webViewDir = join(nsisDir, "webview2");
-const bootstrapper = join(webViewDir, "MicrosoftEdgeWebview2Setup.exe");
 const webViewChecker = join(webViewDir, "checkWebView2.exe");
-const webViewSdkVersion = "1.0.4191.47";
-// ACT: 静态库无法做 Authenticode 校验，改为固定 NuGet 包 SHA-256；升级 SDK 版本时必须同步更新。
-const webViewSdkHash = "f492bbf547d0da329553b6727435b677579b1e9f91cc9e4a1ad029366d5f23d0";
-const webViewSdkDir = join(nsisDir, `webViewSdk${webViewSdkVersion}`);
+const webViewRuntime = join(webViewDir, "MicrosoftEdgeWebView2RuntimeInstallerX64.exe");
+const vcRedist = join(webViewDir, "vc_redist.x64.exe");
+const sharedToolsDir = resolve("../_tools");
+const suppliedWebViewRuntime = join(sharedToolsDir, "MicrosoftEdgeWebView2RuntimeInstallerX64.exe");
+const suppliedVCRedist = join(sharedToolsDir, "VC_redist.x64.exe");
 const runningChecker = join(nsisDir, "checkRunning.exe");
 const assemblyInfo = resolve("build/desktop/protocol/assemblyInfo.cs");
 const initializeInstallScript = join(nsisDir, "initializeInstall.js");
 const quotePowerShell = (value: string) => `'${value.replaceAll("'", "''")}'`;
+async function copyVerifiedMicrosoftFile(source: string, target: string) {
+  if (!existsSync(source)) throw new Error(`未找到用户已下载的微软运行库：${source}`);
+  await $`powershell.exe -NoProfile -NonInteractive -Command ${`
+$ErrorActionPreference = 'Stop'
+Import-Module "$PSHOME/Modules/Microsoft.PowerShell.Security/Microsoft.PowerShell.Security.psd1"
+$signature = Get-AuthenticodeSignature -LiteralPath ${quotePowerShell(source)}
+if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') {
+  throw "Microsoft Authenticode verification failed: ${source}"
+}`}`.quiet();
+  copyFileSync(source, target);
+  await $`powershell.exe -NoProfile -NonInteractive -Command ${`
+$ErrorActionPreference = 'Stop'
+Import-Module "$PSHOME/Modules/Microsoft.PowerShell.Security/Microsoft.PowerShell.Security.psd1"
+$signature = Get-AuthenticodeSignature -LiteralPath ${quotePowerShell(target)}
+if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') {
+  throw "Microsoft Authenticode verification failed after staging: ${target}"
+}`}`.quiet();
+}
+
 const manifest = await file(join(artifactDir, `stable-win-${process.arch}-update.json`)).json();
 if (manifest.version !== desktopConfig.app.version || manifest.platform !== "win" || manifest.arch !== process.arch) {
   throw new Error("构建产物版本或架构不一致，请重新构建。");
@@ -42,11 +62,12 @@ if (!["AssemblyVersion", "AssemblyFileVersion"].every(name => assemblySource.inc
 }
 
 mkdirSync(webViewDir, { recursive: true });
+mkdirSync(outputDir, { recursive: true });
 const stagingDir = mkdtempSync(join(nsisDir, "payload"));
+const defaultSkillsDir = join(stagingDir, "defaultSkills");
 const tarFile = join(stagingDir, "app.tar");
 const installerTar = join(stagingDir, "installerPayload.tar");
 const updateHelper = join(stagingDir, "updateHelper.exe");
-const runtimeDownloader = join(stagingDir, "runtimeDownloader.exe");
 const stagedOutputFile = join(stagingDir, installerName);
 try {
   const archive = await file(join(artifactDir, manifest.artifact.file)).arrayBuffer();
@@ -54,27 +75,33 @@ try {
   const { stdout: archiveListing } = await $`tar.exe -tf ${tarFile}`.quiet();
   // ACT: bsdtar 按系统代码页输出成员名，按 latin1 保留原始字节比较；代码页无法表示的字符会被替换，届时需改为自行解析 TAR 头。
   const archiveEntries = archiveListing.toString("latin1").split(/\r?\n/).filter(Boolean);
-  const runtimeMember = `${desktopConfig.app.name.replace(/\s/g, "")}/bin/bun.exe`;
+  const appRootName = desktopConfig.app.name.replace(/\s/g, "");
+  const runtimeMember = `${appRootName}/bin/bun.exe`;
+  const embeddedSkillsPrefix = `${appRootName}/Resources/app/skills/`;
   if (archiveEntries.filter(name => name === runtimeMember).length !== 1) {
     throw new Error("SDK 更新归档必须包含且仅包含一份目标 Bun，请重新运行 package:desktop。");
   }
-  // 本地模型运行库依赖 VC++ 运行库，由 restoreWindowsRuntime.ts 附带到 bun.exe 同目录。
-  const vcRuntimeFiles = ["msvcp140.dll", "msvcp140_1.dll", "vcruntime140.dll", "vcruntime140_1.dll"];
-  if (!vcRuntimeFiles.every(name => archiveEntries.includes(`${dirname(runtimeMember)}/${name}`))) {
-    throw new Error("更新归档缺少 VC++ 运行库，请安装 Visual Studio C++ 生成工具后重新运行 package:desktop。");
-  }
-  // ACT: 旧客户端更新助手只有 120 秒启动预算，更新归档仍保留 Bun；仅 NSIS 排除运行时。
+  // 客户 Skill 作为可编辑的 data 文件预装；排除稳定归档中的程序内副本。
   // ACT: USTAR 不生成 PAX 编码声明；超出其路径或单文件 8 GiB 上限时直接失败，不回退到 PAX。
-  await $`tar.exe -cf ${installerTar} --format=ustar --options hdrcharset=UTF-8 --exclude ${runtimeMember} ${`@${tarFile}`}`.quiet();
+  await $`tar.exe -cf ${installerTar} --format=ustar --options hdrcharset=UTF-8 --exclude ${`${embeddedSkillsPrefix}*`} ${`@${tarFile}`}`.quiet();
   // USTAR 头不带编码声明，读取时同样指定 UTF-8，与原 PAX 归档的成员名按同一字符集列出。
   const { stdout: installerListing } = await $`tar.exe -tf ${installerTar} --options hdrcharset=UTF-8`.quiet();
   const installerEntries = installerListing.toString("latin1").split(/\r?\n/).filter(Boolean);
-  if (installerEntries.some(name => /(?:^|\/)bun\.exe$/i.test(name))
-    || installerEntries.sort().join("\n") !== archiveEntries.filter(name => name !== runtimeMember).sort().join("\n")) {
-    throw new Error("安装归档成员不一致，必须仅移除 Bun 并保留其他应用文件。");
+  const expectedInstallerEntries = archiveEntries.filter(name => !name.startsWith(embeddedSkillsPrefix));
+  if (installerEntries.some(name => name.startsWith(embeddedSkillsPrefix))
+    || installerEntries.filter(name => name === runtimeMember).length !== 1
+    || installerEntries.sort().join("\n") !== expectedInstallerEntries.sort().join("\n")) {
+    throw new Error("安装归档必须保留应用和 Bun，同时排除程序内置 Skill 副本。");
+  }
+  const defaultSkills = ["canvas", "omniailab-ai-director", "v118workflow", "workflow"];
+  for (const skill of defaultSkills) {
+    const source = join(projectDir, "packages/skills", skill);
+    if (!existsSync(join(source, "SKILL.md"))) throw new Error(`缺少客户默认 Skill：${skill}`);
+    await $`robocopy.exe ${source} ${join(defaultSkillsDir, skill)} /E /COPY:DAT /DCOPY:DAT /R:1 /W:1 /XJ /NFL /NDL /NP`.quiet().nothrow();
+    if (!existsSync(join(defaultSkillsDir, skill, "SKILL.md"))) throw new Error(`客户默认 Skill 暂存失败：${skill}`);
   }
   // ACT: 安装器使用归档中的同一份助手；只读取指定成员的字节，不解压归档路径或链接。
-  const helpers = ["startupLauncher.exe", "protocolLauncher.exe", "saveFileDialog.exe", "updateHelper.exe", "runtimeDownloader.exe"];
+  const helpers = ["startupLauncher.exe", "protocolLauncher.exe", "saveFileDialog.exe", "updateHelper.exe"];
   for (const name of helpers) {
     const member = `${desktopConfig.app.name.replace(/\s/g, "")}/Resources/app/${name}`;
     const { stdout } = await $`tar.exe -xOf ${tarFile} ${member}`.quiet();
@@ -104,98 +131,17 @@ foreach ($path in @(${helpers.map(name => quotePowerShell(join(stagingDir, name)
   });
   if (!initializeInstallBuild.success) throw new AggregateError(initializeInstallBuild.logs, "安装初始化脚本构建失败。");
 
-  // 实际启动检测按目标架构原生编译，静态链接微软 SDK 的 Loader，不依赖 .NET 运行时。
-  const sdkInclude = join(webViewSdkDir, "build/native/include");
-  const sdkLoader = join(webViewSdkDir, `build/native/${process.arch}/WebView2LoaderStatic.lib`);
-  const sdkLicense = join(webViewSdkDir, "LICENSE.txt");
-  const sdkNotice = join(webViewSdkDir, "NOTICE.txt");
-  if (![join(sdkInclude, "WebView2.h"), sdkLoader, sdkLicense, sdkNotice].every(existsSync)) {
-    mkdirSync(webViewSdkDir, { recursive: true });
-    const sdkArchive = join(webViewSdkDir, "webViewSdk.nupkg");
-    try {
-      await $`curl.exe --fail --location --max-time 120 --output ${sdkArchive} https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/${webViewSdkVersion}/microsoft.web.webview2.${webViewSdkVersion}.nupkg`;
-      const sdkHash = new Bun.CryptoHasher("sha256").update(await file(sdkArchive).arrayBuffer()).digest("hex");
-      if (sdkHash !== webViewSdkHash) throw new Error(`WebView2 SDK 包哈希不一致，已拒绝使用：${sdkHash}`);
-      await $`tar.exe -xf ${sdkArchive} -C ${webViewSdkDir} build/native/include/WebView2.h build/native/x64/WebView2LoaderStatic.lib build/native/arm64/WebView2LoaderStatic.lib LICENSE.txt NOTICE.txt`;
-    } catch (error) {
-      rmSync(sdkLoader, { force: true });
-      throw error;
-    } finally {
-      rmSync(sdkArchive, { force: true });
-    }
-  }
-  copyFileSync(sdkLicense, join(webViewDir, "webView2SdkLicense.txt"));
-  copyFileSync(sdkNotice, join(webViewDir, "webView2SdkNotice.txt"));
-  const vswhere = join(process.env["ProgramFiles(x86)"]!, "Microsoft Visual Studio/Installer/vswhere.exe");
-  const vcComponent = `Microsoft.VisualStudio.Component.VC.Tools.${process.arch === "arm64" ? "ARM64" : "x86.x64"}`;
-  const vsPath = existsSync(vswhere)
-    ? (await $`${vswhere} -latest -products ${"*"} -requires ${vcComponent} -property installationPath`.quiet()).stdout.toString().trim()
-    : "";
-  const vcvars = join(vsPath, "VC/Auxiliary/Build/vcvarsall.bat");
-  if (!vsPath || !existsSync(vcvars)) throw new Error(`缺少 Visual Studio C++ 生成工具（${vcComponent}），无法编译 WebView2 检测程序。`);
-  // ACT: 经 .cmd 文件调用 vcvarsall 取得编译环境，避免命令行引号被 cmd 与进程参数规则二次解析。
-  const vcvarsScript = join(stagingDir, "vcvars.cmd");
-  await write(vcvarsScript, `@call "${vcvars}" ${process.arch} >nul || exit /b 1\r\n@set\r\n`);
-  const { stdout: vcvarsOutput } = await $`cmd.exe /d /c ${vcvarsScript}`.quiet();
-  const msvcEnv = Object.fromEntries(vcvarsOutput.toString().split(/\r?\n/).flatMap(line => {
-    const match = /^([^=]+)=(.*)$/.exec(line);
-    return match ? [[match[1], match[2]]] : [];
-  }));
-  const cl = Bun.which("cl.exe", { PATH: msvcEnv.Path ?? msvcEnv.PATH ?? "" });
-  if (!cl) throw new Error("vcvarsall 未提供 cl.exe，无法编译 WebView2 检测程序。");
-  await $`${cl} /nologo /std:c++17 /EHsc /O1 /MT /W4 /utf-8 /DUNICODE /D_UNICODE /I${sdkInclude} /Fe${webViewChecker} ${join(installerDir, "checkWebView2.cpp")} /link /MANIFEST:EMBED ${sdkLoader} version.lib ole32.lib user32.lib advapi32.lib shell32.lib shlwapi.lib wintrust.lib crypt32.lib`
-    .env(msvcEnv)
-    .cwd(stagingDir);
+  // Microsoft-supported WebView2 registry detection; compile the lightweight checker with the inbox .NET compiler.
+  await $`${csc} /nologo /target:exe /platform:x64 /optimize+ /out:${webViewChecker} ${join(installerDir, "checkWebView2.cs")}`;
   await $`${csc} /nologo /target:exe ${helperPlatform} /optimize+ /out:${runningChecker} ${assemblyInfo} ${join(installerDir, "checkRunning.cs")}`;
   await signWindows([webViewChecker, runningChecker]);
-  // ACT: 每次打包刷新微软引导器，验签通过后才替换旧文件，避免长期沿用旧版组件。
-  // ACT: 官方短链不可达时，可显式传入它当前重定向的微软 CDN 地址；不关闭 TLS 或复用旧缓存。
-  let bootstrapperUrl = new URL(process.env.webView2BootstrapperUrl || "https://go.microsoft.com/fwlink/p/?LinkId=2124703");
-  const temporary = `${bootstrapper}.tmp.exe`;
-  try {
-    const signal = AbortSignal.timeout(120000);
-    for (let redirects = 0; ; redirects++) {
-      if (bootstrapperUrl.protocol !== "https:" || bootstrapperUrl.username || bootstrapperUrl.password ||
-        !["go.microsoft.com", "msedge.sf.dl.delivery.mp.microsoft.com"].includes(bootstrapperUrl.hostname)) {
-        throw new Error("WebView2 引导器下载地址必须是微软官方 HTTPS 短链或 CDN 地址。");
-      }
-      const response = await fetch(bootstrapperUrl, { signal, redirect: "manual" });
-      if (response.status >= 300 && response.status < 400) {
-        await response.body?.cancel();
-        const location = response.headers.get("location");
-        if (!location || redirects >= 5) throw new Error("WebView2 引导器下载重定向无效或次数过多。");
-        bootstrapperUrl = new URL(location, bootstrapperUrl);
-        continue;
-      }
-      if (!response.ok) throw new Error(`WebView2 引导器下载失败：HTTP ${response.status}`);
-      if (!response.body) throw new Error("WebView2 引导器下载内容为空。");
-      const chunks: Uint8Array[] = [];
-      let size = 0;
-      for await (const chunk of response.body) {
-        size += chunk.byteLength;
-        if (size > 16 * 1024 * 1024) throw new Error("WebView2 引导器超过 16 MiB 下载上限。");
-        chunks.push(chunk);
-      }
-      if (!size) throw new Error("WebView2 引导器下载内容为空。");
-      await write(temporary, Buffer.concat(chunks, size));
-      break;
-    }
-    await $`powershell.exe -NoProfile -NonInteractive -Command ${`
-  $ErrorActionPreference = 'Stop'
-  Import-Module "$PSHOME/Modules/Microsoft.PowerShell.Security/Microsoft.PowerShell.Security.psd1"
-  $signature = Get-AuthenticodeSignature -LiteralPath ${quotePowerShell(temporary)}
-  if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') {
-    throw "Microsoft signature verification failed: WebView2 bootstrapper"
-  }`}`;
-    renameSync(temporary, bootstrapper);
-  } finally {
-    rmSync(temporary, { force: true });
-  }
+  await copyVerifiedMicrosoftFile(suppliedWebViewRuntime, webViewRuntime);
+  await copyVerifiedMicrosoftFile(suppliedVCRedist, vcRedist);
 
   const signingArgs = process.env.windowsSigningThumbprint?.trim()
     ? [`/DwindowsSignCommand="${process.execPath}" "${join(import.meta.dirname, "signWindows.ts")}"`]
     : [];
-  await $`${makensis} /INPUTCHARSET UTF8 ${signingArgs} /DwebView2Dir=${webViewDir} /DrunningChecker=${runningChecker} /DupdateHelper=${updateHelper} /DruntimeDownloader=${runtimeDownloader} /DappIcon=${appIcon} /DappVersion=${
+  await $`${makensis} /INPUTCHARSET UTF8 ${signingArgs} /DwebView2Dir=${webViewDir} /DvcRedist=${vcRedist} /DrunningChecker=${runningChecker} /DupdateHelper=${updateHelper} /DappIcon=${appIcon} /DdefaultSkillsDir=${defaultSkillsDir} /DappVersion=${
     desktopConfig.app.version
   } /DappArch=${process.arch} /DappIdentifier=${desktopConfig.app.identifier} /DappTar=${installerTar} /DappHash=${manifest.hash} /DoutputFile=${stagedOutputFile} /DinitializeInstallScript=${initializeInstallScript} ${join(installerDir, "installer.nsi")}`;
   await signWindows([stagedOutputFile]);

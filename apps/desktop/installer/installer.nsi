@@ -6,12 +6,12 @@ XPStyle on
 ManifestDPIAware true
 SetFont "Microsoft YaHei UI" 9
 
-!define appName "Toonflow"
+!define appName "Omniflow"
 VIProductVersion "${appVersion}.0"
 VIFileVersion "${appVersion}.0"
 VIAddVersionKey /LANG=2052 "ProductName" "${appName}"
 VIAddVersionKey /LANG=2052 "CompanyName" "HBAI-Ltd"
-VIAddVersionKey /LANG=2052 "FileDescription" "Toonflow 安装程序"
+VIAddVersionKey /LANG=2052 "FileDescription" "Omniflow 安装程序"
 VIAddVersionKey /LANG=2052 "FileVersion" "${appVersion}.0"
 VIAddVersionKey /LANG=2052 "ProductVersion" "${appVersion}"
 VIAddVersionKey /LANG=2052 "LegalCopyright" "Copyright (c) HBAI-Ltd"
@@ -20,10 +20,9 @@ VIAddVersionKey /LANG=2052 "LegalCopyright" "Copyright (c) HBAI-Ltd"
   !uninstfinalize '${windowsSignCommand} "%1"' = 0
 !endif
 !define uninstallKey "Software\Microsoft\Windows\CurrentVersion\Uninstall\${appIdentifier}.stable"
-Var removeUserData
-Var removeUserDataCheckbox
 Var installStep
 Var installDetail
+Var seedDefaultSkills
 
 Name "${appName}"
 Caption "${appName}"
@@ -31,7 +30,7 @@ BrandingText " "
 OutFile "${outputFile}"
 InstallDir "$LOCALAPPDATA\${appIdentifier}\stable"
 ; ACT: SDK 会把 InstallLocation 改成 app 子目录，NSIS 独立保存用户选择的安装根目录。
-InstallDirRegKey HKCU "${uninstallKey}" "toonflowInstallDirectory"
+InstallDirRegKey HKCU "${uninstallKey}" "omniflowInstallDirectory"
 
 Icon "${appIcon}"
 UninstallIcon "${appIcon}"
@@ -40,14 +39,13 @@ ShowInstDetails show
 !include MUI2.nsh
 !define MUI_ICON "${appIcon}"
 !define MUI_UNICON "${appIcon}"
-!define MUI_DIRECTORYPAGE_TEXT_TOP "请选择 Toonflow 的安装目录。"
+!define MUI_DIRECTORYPAGE_TEXT_TOP "请选择 Omniflow 的安装目录。"
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
 !define MUI_FINISHPAGE_RUN "$INSTDIR\app\Resources\app\startupLauncher.exe"
-!define MUI_FINISHPAGE_RUN_TEXT "立即打开 Toonflow"
+!define MUI_FINISHPAGE_RUN_TEXT "立即打开 Omniflow"
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW showFinishPage
 !insertmacro MUI_PAGE_FINISH
-UninstPage custom un.showUninstallOptions un.leaveUninstallOptions
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "SimpChinese"
 
@@ -86,9 +84,9 @@ checkRunning:
   Pop $1
   ${If} $0 != 0
     ${If} $0 == 1
-      StrCpy $2 "Toonflow 仍在运行，请先关闭此安装目录的应用，再点击“重试”。$\r$\n$INSTDIR$\r$\n$1"
+      StrCpy $2 "Omniflow 仍在运行，请先关闭此安装目录的应用，再点击“重试”。$\r$\n$INSTDIR$\r$\n$1"
     ${Else}
-      StrCpy $2 "无法确认 Toonflow 是否已关闭，已停止${operation}。请关闭应用后重试。$\r$\n检测返回码：$0$\r$\n$1"
+      StrCpy $2 "无法确认 Omniflow 是否已关闭，已停止${operation}。请关闭应用后重试。$\r$\n检测返回码：$0$\r$\n$1"
     ${EndIf}
     DetailPrint "$2"
     MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "$2" /SD IDCANCEL IDRETRY checkRunning
@@ -120,37 +118,10 @@ Function logInstallFailure
   ClearErrors
   FileOpen $3 "$TEMP\toonflowInstall.log" w
   ${IfNot} ${Errors}
-    FileWriteUTF16LE /BOM $3 "Toonflow ${appVersion} ${appArch}$\r$\n失败步骤：$installStep$\r$\n安装目录：$INSTDIR$\r$\n$installDetail$\r$\n"
+    FileWriteUTF16LE /BOM $3 "Omniflow ${appVersion} ${appArch}$\r$\n失败步骤：$installStep$\r$\n安装目录：$INSTDIR$\r$\n$installDetail$\r$\n"
     FileClose $3
   ${EndIf}
   ClearErrors
-FunctionEnd
-
-Function un.onInit
-  StrCpy $removeUserData ${BST_UNCHECKED}
-FunctionEnd
-
-Function un.showUninstallOptions
-  nsDialogs::Create 1018
-  Pop $0
-  ${If} $0 == error
-    SetErrorLevel 2
-    Quit
-  ${EndIf}
-  ${NSD_CreateLabel} 0 0 100% 24u "即将卸载 Toonflow，点击“卸载”继续。"
-  Pop $0
-  ${NSD_CreateCheckbox} 0 36u 100% 14u "同时删除用户数据"
-  Pop $removeUserDataCheckbox
-  ${NSD_SetState} $removeUserDataCheckbox $removeUserData
-  ${NSD_CreateLabel} 12u 56u 94% 36u "删除本安装目录内的设置、素材、插件、项目列表及 WebView2 本地状态（若存在）。勾选后无法恢复；不勾选则保留。"
-  Pop $0
-  GetDlgItem $0 $HWNDPARENT 1
-  ${NSD_SetText} $0 "卸载"
-  nsDialogs::Show
-FunctionEnd
-
-Function un.leaveUninstallOptions
-  ${NSD_GetState} $removeUserDataCheckbox $removeUserData
 FunctionEnd
 
 Section "Install"
@@ -164,40 +135,23 @@ Section "Install"
   GetFullPathName $0 "$INSTDIR"
   IfErrors installFailed
   StrCpy $INSTDIR $0
+  ; 仅在全新数据根目录首次播种默认 Skill；升级、重装或已存在的数据目录不补回用户删除的 Skill。
+  IfFileExists "$INSTDIR\data\." existingUserData
+    StrCpy $seedDefaultSkills 1
+    Goto userDataStateKnown
+existingUserData:
+    StrCpy $seedDefaultSkills 0
+userDataStateKnown:
   IfFileExists "$INSTDIR\app\*.*" 0 installApp
   ReadINIStr $0 "$INSTDIR\toonflow.ini" "application" "identifier"
   ${If} $0 != "${appIdentifier}"
-    MessageBox MB_OK|MB_ICONSTOP "所选目录中已有不属于 Toonflow 的 app 文件夹，请选择其他安装目录。" /SD IDOK
+    MessageBox MB_OK|MB_ICONSTOP "所选目录中已有不属于 Omniflow 的 app 文件夹，请选择其他安装目录。" /SD IDOK
     SetErrorLevel 2
     Abort
   ${EndIf}
 
 installApp:
-  ; ACT: 下载成功前不覆盖 app；取消后保留已验证缓存和续传文件，重新安装可以复用。
   InitPluginsDir
-  ClearErrors
-  StrCpy $installStep "准备必要运行时下载"
-  File "/oname=$PLUGINSDIR\runtimeDownloader.exe" "${runtimeDownloader}"
-  IfErrors installFailed
-  CreateDirectory "$PLUGINSDIR\runtimeBin"
-  IfErrors installFailed
-  DetailPrint "正在准备必要运行时，首次安装需要下载，完成后将自动继续。"
-  ${If} ${Silent}
-    ExecWait '"$PLUGINSDIR\runtimeDownloader.exe" "$PLUGINSDIR\runtimeBin" --quiet' $0
-  ${Else}
-    ExecWait '"$PLUGINSDIR\runtimeDownloader.exe" "$PLUGINSDIR\runtimeBin"' $0
-  ${EndIf}
-  IfErrors installFailed
-  ${If} $0 == 2
-    DetailPrint "已取消必要运行时下载，应用文件未修改。"
-    SetErrorLevel 2
-    Abort
-  ${EndIf}
-  ${If} $0 != 0
-    StrCpy $installDetail "下载助手返回码：$0；下载记录见 $LOCALAPPDATA\${appIdentifier}\runtime\bun 内的 download.log"
-    Goto installFailed
-  ${EndIf}
-  IfFileExists "$PLUGINSDIR\runtimeBin\bun.exe" 0 installFailed
   Call ensureWebView2
   !insertmacro ensureAppStopped "安装"
   ClearErrors
@@ -243,14 +197,25 @@ installApp:
   ClearErrors
   Delete "$INSTDIR\self-extraction\installerPayload.tar"
   IfErrors installFailed
-  StrCpy $installStep "安装必要运行时"
-  ClearErrors
-  CopyFiles /SILENT "$PLUGINSDIR\runtimeBin\bun.exe" "$INSTDIR\app\bin\bun.exe"
-  IfErrors installFailed
-  IfFileExists "$INSTDIR\app\bin\bun.exe" 0 installFailed
+  StrCpy $installStep "安装 VC++ 运行库"
+  SetRegView 64
+  ReadRegDWORD $0 HKLM "SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64" "Installed"
+  ${If} $0 != 1
+    InitPluginsDir
+    File "/oname=$PLUGINSDIR\vc_redist.x64.exe" "${vcRedist}"
+    ; VC++ 官方可再发行包需要管理员授权；仅缺失时请求一次。
+    ExecShellWait "runas" "$PLUGINSDIR\vc_redist.x64.exe" "/install /quiet /norestart"
+    ReadRegDWORD $1 HKLM "SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64" "Installed"
+    ${If} $1 != 1
+      StrCpy $installDetail "VC++ Runtime 未能安装或验证，或用户取消了管理员授权。"
+      Goto installFailed
+    ${EndIf}
+  ${EndIf}
+  SetRegView 32
   StrCpy $installStep "检查应用启动文件"
   IfFileExists "$INSTDIR\app\bin\launcher.exe" 0 installFailed
   IfFileExists "$INSTDIR\app\Resources\app\startupLauncher.exe" 0 installFailed
+  IfFileExists "$INSTDIR\app\bin\bun.exe" 0 installFailed
   StrCpy $installStep "设置应用启动目录"
   SetOutPath "$INSTDIR\app\bin"
   IfErrors installFailed
@@ -264,6 +229,18 @@ installApp:
     StrCpy $installDetail "初始化返回码：$0$\r$\n$1"
     Goto installFailed
   ${EndIf}
+  ; Seed only missing Skills; preserve user edits and deletions during upgrades.
+  ${If} $seedDefaultSkills == 1
+    CreateDirectory "$INSTDIR\data\skills"
+    SetOutPath "$INSTDIR\data\skills\canvas"
+    File /r "${defaultSkillsDir}\canvas\*.*"
+    SetOutPath "$INSTDIR\data\skills\omniailab-ai-director"
+    File /r "${defaultSkillsDir}\omniailab-ai-director\*.*"
+    SetOutPath "$INSTDIR\data\skills\v118workflow"
+    File /r "${defaultSkillsDir}\v118workflow\*.*"
+    SetOutPath "$INSTDIR\data\skills\workflow"
+    File /r "${defaultSkillsDir}\workflow\*.*"
+  ${EndIf}
   ; SDK 将 uninstall.exe 当作原生更新助手，NSIS 卸载器必须使用不同名称。
   StrCpy $installStep "生成卸载程序"
   WriteUninstaller "$INSTDIR\UninstallNSIS.exe"
@@ -272,8 +249,8 @@ installApp:
   WriteRegStr HKCU "${uninstallKey}" "DisplayName" "${appName}"
   WriteRegStr HKCU "${uninstallKey}" "DisplayVersion" "${appVersion}"
   WriteRegStr HKCU "${uninstallKey}" "InstallLocation" "$INSTDIR"
-  WriteRegStr HKCU "${uninstallKey}" "toonflowInstallDirectory" "$INSTDIR"
-  WriteRegStr HKCU "${uninstallKey}" "DisplayIcon" "$INSTDIR\app\Resources\app.ico"
+  WriteRegStr HKCU "${uninstallKey}" "omniflowInstallDirectory" "$INSTDIR"
+  WriteRegStr HKCU "${uninstallKey}" "DisplayIcon" "${appIcon}"
   WriteRegStr HKCU "${uninstallKey}" "UninstallString" '$\"$INSTDIR\UninstallNSIS.exe$\"'
   WriteRegStr HKCU "${uninstallKey}" "QuietUninstallString" '$\"$INSTDIR\UninstallNSIS.exe$\" /S'
   IfErrors installFailed
@@ -283,17 +260,19 @@ installApp:
   WriteRegStr HKCU "Software\Classes\toonflow\DefaultIcon" "" '$\"$INSTDIR\app\Resources\app.ico$\",0'
   WriteRegStr HKCU "Software\Classes\toonflow\shell\open\command" "" '$\"$INSTDIR\app\Resources\app\protocolLauncher.exe$\" $\"%1$\"'
   IfErrors installFailed
-  CreateShortCut "$DESKTOP\${appName}.lnk" "$INSTDIR\app\Resources\app\startupLauncher.exe" "" "$INSTDIR\app\Resources\app.ico"
+  CreateShortCut "$DESKTOP\${appName}.lnk" "$INSTDIR\app\Resources\app\startupLauncher.exe" "" "${appIcon}"
+  IfErrors installFailed
+  CreateShortCut "$SMPROGRAMS\${appName}.lnk" "$INSTDIR\app\Resources\app\startupLauncher.exe" "" "${appIcon}"
   IfErrors 0 installDone
   ; ACT: 快捷方式不影响程序使用，失败时保留成功安装结果并告知手动启动路径。
-  MessageBox MB_OK|MB_ICONEXCLAMATION "Toonflow 已安装，但无法创建桌面快捷方式。可以从以下位置启动：$\r$\n$INSTDIR\app\Resources\app\startupLauncher.exe" /SD IDOK
+  MessageBox MB_OK|MB_ICONEXCLAMATION "Omniflow 已安装，但无法创建桌面快捷方式。可以从以下位置启动：$\r$\n$INSTDIR\app\Resources\app\startupLauncher.exe" /SD IDOK
   Goto installDone
 
 installFailed:
   DetailPrint "安装未完成，失败步骤：$installStep"
   DetailPrint "$installDetail"
   Call logInstallFailure
-  MessageBox MB_OK|MB_ICONSTOP "安装未完成。$\r$\n失败步骤：$installStep$\r$\n安装目录：$INSTDIR$\r$\n$installDetail$\r$\n$\r$\n请确认目录可写并关闭 Toonflow 后重试。$\r$\n诊断日志：$TEMP\toonflowInstall.log" /SD IDOK
+  MessageBox MB_OK|MB_ICONSTOP "安装未完成。$\r$\n失败步骤：$installStep$\r$\n安装目录：$INSTDIR$\r$\n$installDetail$\r$\n$\r$\n请确认目录可写并关闭 Omniflow 后重试。$\r$\n诊断日志：$TEMP\toonflowInstall.log" /SD IDOK
   SetErrorLevel 2
   Abort
 installDone:
@@ -304,13 +283,13 @@ Section "Uninstall"
   GetFullPathName $0 "$INSTDIR"
   ReadINIStr $1 "$INSTDIR\toonflow.ini" "application" "installDirectory"
   ${If} $0 != $1
-    MessageBox MB_OK|MB_ICONSTOP "卸载目录与 Toonflow 的安装目录不一致，已停止卸载。" /SD IDOK
+    MessageBox MB_OK|MB_ICONSTOP "卸载目录与 Omniflow 的安装目录不一致，已停止卸载。" /SD IDOK
     SetErrorLevel 2
     Abort
   ${EndIf}
   ReadINIStr $0 "$INSTDIR\toonflow.ini" "application" "identifier"
   ${If} $0 != "${appIdentifier}"
-    MessageBox MB_OK|MB_ICONSTOP "无法确认此目录属于 Toonflow，已停止卸载。" /SD IDOK
+    MessageBox MB_OK|MB_ICONSTOP "无法确认此目录属于 Omniflow，已停止卸载。" /SD IDOK
     SetErrorLevel 2
     Abort
   ${EndIf}
@@ -332,12 +311,9 @@ Section "Uninstall"
   Delete "$INSTDIR\.electrobun-observed-update-result.json"
   Delete "$INSTDIR\闪退请双击我兼容运行.bat"
   IfErrors uninstallFailed
-  ${If} $removeUserData == ${BST_CHECKED}
-    RMDir /r "$INSTDIR\data"
-    RMDir /r "$INSTDIR\WebView2"
-    IfErrors uninstallFailed
-  ${EndIf}
-  ReadRegStr $0 HKCU "${uninstallKey}" "toonflowInstallDirectory"
+  ; 用户数据位于安装根目录，卸载只保留 data，避免误删项目/API 配置。
+  RMDir "$INSTDIR\WebView2"
+  ReadRegStr $0 HKCU "${uninstallKey}" "omniflowInstallDirectory"
   ${If} $0 == $INSTDIR
     Delete "$DESKTOP\${appName}.lnk"
     Delete "$SMPROGRAMS\${appName}.lnk"
@@ -349,7 +325,7 @@ Section "Uninstall"
   IfErrors uninstallFailed
   Delete "$INSTDIR\toonflow.ini"
   IfErrors uninstallMetadataFailed
-  ReadRegStr $0 HKCU "${uninstallKey}" "toonflowInstallDirectory"
+  ReadRegStr $0 HKCU "${uninstallKey}" "omniflowInstallDirectory"
   ${If} $0 == $INSTDIR
     DeleteRegKey HKCU "${uninstallKey}"
     IfErrors uninstallMetadataFailed
@@ -362,10 +338,8 @@ Section "Uninstall"
   ${EndIf}
   ClearErrors
   RMDir "$INSTDIR"
-  ${If} $removeUserData == ${BST_CHECKED}
-  ${AndIf} ${Errors}
-    MessageBox MB_OK|MB_ICONEXCLAMATION "程序已卸载，但安装目录仍有其他文件，请手动确认：$\r$\n$INSTDIR" /SD IDOK
-    SetErrorLevel 2
+  ${If} ${Errors}
+    MessageBox MB_OK|MB_ICONEXCLAMATION "程序已卸载，用户数据保留在：$\r$\n$INSTDIR\data" /SD IDOK
   ${EndIf}
   Goto uninstallDone
 uninstallMetadataFailed:
@@ -373,7 +347,7 @@ uninstallMetadataFailed:
   SetErrorLevel 2
   Goto uninstallDone
 uninstallFailed:
-  MessageBox MB_OK|MB_ICONSTOP "未能删除全部文件，请关闭 Toonflow 及相关窗口后重新卸载。用户数据仅按刚才的选择处理。" /SD IDOK
+  MessageBox MB_OK|MB_ICONSTOP "未能删除全部文件，请关闭 Omniflow 及相关窗口后重新卸载。用户数据仅按刚才的选择处理。" /SD IDOK
   SetErrorLevel 2
   Abort
 uninstallDone:
