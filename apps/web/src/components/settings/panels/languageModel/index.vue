@@ -105,3 +105,4 @@ async function deleteProvider(id: string) {
 </script>
 
 <style lang="scss" scoped src="../../providerList.scss"></style>
+<style lang="scss" src="../../providerDialog.scss"></style>

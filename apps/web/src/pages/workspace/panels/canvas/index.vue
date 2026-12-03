@@ -1222,8 +1222,9 @@ function zoomCanvas(event: WheelEvent | (Event & { scale: number })) {
     } else if (pinching) {
       factor = 2 ** (-event.deltaY * 0.02);
     } else {
-      // ACT: 捏合已单独处理；实体滚轮只按 deltaMode 换算，避免 Vue Flow 基于 UA 的额外倍率。
-      const delta = -event.deltaY * (event.deltaMode === 1 ? 0.05 : event.deltaMode ? 1 : 0.002);
+      // 实体滚轮灵敏度降低至原来的 40%，并限制单个事件的缩放幅度；触控板捏合使用上方独立路径。
+      const sensitivity = event.deltaMode === 1 ? 0.02 : event.deltaMode ? 0.4 : 0.0008;
+      const delta = Math.max(-0.1, Math.min(0.1, -event.deltaY * sensitivity));
       factor = 2 ** delta;
     }
     point = { x: event.clientX, y: event.clientY };
