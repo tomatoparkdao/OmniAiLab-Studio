@@ -105,10 +105,12 @@ async function start() {
   }
 
   try {
-    // Linux 安装目录由包管理器管理，数据使用 XDG 用户目录；Windows/macOS 保留原位置。
+    // 用户数据与安装目录分离：Linux 使用 XDG，Windows 使用用户级 LocalAppData，macOS 保留原位置。
     const installDirectory = resolve(PATHS.RESOURCES_FOLDER, process.platform === "darwin" ? "../../.." : "../..");
     const dataDirectory = process.env.TOONFLOW_DATA_DIR ?? (process.platform === "linux"
-      ? resolve(Utils.paths.appData, "toonflow/data") : resolve(installDirectory, "data"));
+      ? resolve(Utils.paths.appData, "toonflow/data")
+      : process.platform === "win32" ? resolve(Utils.paths.appData, "omniflow/data")
+      : resolve(installDirectory, "data"));
     // ACT: 先显示原生动画，再加载服务，避免初始化期间没有反馈。
     const startupSettings = await file(resolve(dataDirectory, "settings.json")).json().catch((error) => {
       if (error.code !== "ENOENT") console.error("读取启动设置失败，使用默认启动动画：", error);
