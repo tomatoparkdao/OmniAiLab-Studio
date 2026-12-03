@@ -2,6 +2,7 @@ import { createApp, h, nextTick, ref, type App } from "vue";
 import { ElButton, ElResult } from "element-plus";
 import { isRtlLocale } from "@toonflow/i18n";
 import "@/assets/main.scss";
+import "@/components/settings/providerDialog.scss";
 import "element-plus/es/components/message-box/style/css";
 import "element-plus/es/components/button/style/css";
 import "element-plus/es/components/result/style/css";
