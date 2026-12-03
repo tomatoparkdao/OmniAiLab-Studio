@@ -29,8 +29,8 @@ export function showWindowsSplash(assetDir: string, onClose: () => void) {
   const dialogClass = Buffer.from("#32770\0", "utf16le");
   const windowTitle = Buffer.from("Omniflow\0", "utf16le");
   // ACT: 固定主显示器上的 Windows x64 原生动画窗口；不创建第二个 WebView。
-  // WS_EX_LAYERED | WS_EX_APPWINDOW + WS_POPUP | WS_SYSMENU：透明无边框，任务栏保留关闭入口。
-  const window = native.CreateWindowExW(0xc0000, ptr(dialogClass), ptr(windowTitle), 0x80080000, 0, 0, 400, 160, 0, 0, 0, null);
+  // WS_EX_LAYERED | WS_EX_TOOLWINDOW：透明无边框，启动动画不创建独立任务栏入口。
+  const window = native.CreateWindowExW(0x80080, ptr(dialogClass), ptr(windowTitle), 0x80080000, 0, 0, 400, 160, 0, 0, 0, null);
   const iconPath = Buffer.from(`${resolve(assetDir, "../desktop-icon-v2.ico")}\0`, "utf16le");
   const smallIcon = native.LoadImageW(0, ptr(iconPath), 1, native.GetSystemMetrics(49), native.GetSystemMetrics(50), 0x10);
   const bigIcon = native.LoadImageW(0, ptr(iconPath), 1, native.GetSystemMetrics(11), native.GetSystemMetrics(12), 0x10);
