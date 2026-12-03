@@ -4,12 +4,17 @@ using System.Diagnostics;
 using System.IO;
 using System.Text;
 using System.Windows.Forms;
+using System.Runtime.InteropServices;
 
 internal static class startupLauncher
 {
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+    private static extern int SetCurrentProcessExplicitAppUserModelID(string appID);
+
     [STAThread]
     private static int Main(string[] args)
     {
+        SetCurrentProcessExplicitAppUserModelID("Omniflow.Desktop");
         string bin = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "../../bin"));
         bool compatibility = Array.IndexOf(args, "--compatibility") >= 0;
         int exitCode;

@@ -22,6 +22,18 @@ import showWindowsNotification from "./windowsNotification";
 import registerWindowAppearance from "./windowAppearance";
 
 const execFileAsync = promisify(execFile);
+function setWindowsTaskbarIdentity() {
+  if (process.platform !== "win32") return;
+  const shell32 = dlopen("shell32.dll", {
+    SetCurrentProcessExplicitAppUserModelID: { args: ["ptr"], returns: "i32" },
+  });
+  try {
+    const appId = Buffer.from("Omniflow.Desktop\0", "utf16le");
+    const status = shell32.symbols.SetCurrentProcessExplicitAppUserModelID(ptr(appId));
+    if (status !== 0) console.error("设置 Windows 任务栏应用身份失败：", status);
+  } finally { shell32.close(); }
+}
+setWindowsTaskbarIdentity();
 const pendingInstalls: PluginInstallRequest[] = [];
 let deliverInstall: ((request: PluginInstallRequest) => void) | undefined;
 function openUrl(url: string) {
