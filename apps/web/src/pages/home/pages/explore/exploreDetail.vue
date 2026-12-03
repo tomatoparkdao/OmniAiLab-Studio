@@ -114,7 +114,12 @@ async function shareProject() {
   sharing.value = true;
   actionError.value = "";
   try {
-    await writeClipboardText(detail.value.shareUrl);
+    const caseShareUrls: Record<string, string> = {
+      "芯·纪元": "https://zcn03zgas1zl.feishu.cn/docx/RuuPdnyiZoIV4qxKJ09cPXisn8c?from=from_copylink",
+      "AI全自动生成的创意混剪": "https://zcn03zgas1zl.feishu.cn/docx/AMW4d1uJWourqJxQJ9YcTsX1nhh?from=from_copylink",
+      "Storm2爆款视频复刻": "https://zcn03zgas1zl.feishu.cn/docx/TQIOdZxCPordM7x8HivcsRx9ncc?from=from_copylink",
+    };
+    await writeClipboardText(caseShareUrls[detail.value.title] ?? detail.value.shareUrl);
     ElMessage.success("分享链接已复制");
   } catch (error) {
     actionError.value = errorMessage(error, "复制分享链接失败");
