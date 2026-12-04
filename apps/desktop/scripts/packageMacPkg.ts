@@ -126,7 +126,7 @@ trap 'exit 2' HUP INT TERM
     await run(["/usr/bin/plutil", "-convert", "json", componentsPath]);
     const components = await file(componentsPath).json() as { RootRelativeBundlePath: string; BundleIsRelocatable?: boolean; BundlePreInstallScriptPath?: string; BundleInstallScriptTimeout?: number }[];
     const application = components.find(item => item.RootRelativeBundlePath === appName);
-    if (!application) throw new Error("PKG 组件清单缺少 Toonflow 应用。");
+    if (!application) throw new Error("PKG 组件清单缺少 Omniflow 应用。");
     application.BundleIsRelocatable = false;
     application.BundlePreInstallScriptPath = "prepareRuntime";
     application.BundleInstallScriptTimeout = 3600;
