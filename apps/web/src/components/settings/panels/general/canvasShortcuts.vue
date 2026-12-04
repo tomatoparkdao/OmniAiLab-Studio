@@ -21,7 +21,7 @@
     <p class="description">
       {{ bindMode === "listen" ? "点击键帽录制，Esc 退出；右侧 × 取消绑定，箭头菜单可选择无需按键。" : "使用按键代号，如 Ctrl+KeyG / Alt+KeyG；None 表示无需按键，可写 None / Space；留空取消绑定，回车或移开焦点保存。" }}
     </p>
-    <p class="description">无按键平移时，左键拖动画布空白处即可平移；按住框选快捷键（默认 Shift）优先框选。中键始终可平移。</p>
+    <p class="description">移动工具（V）下，左键拖动节点可移动，拖动空白处可框选；抓手工具（H）或按住 Space 后左键拖动可平移。中键拖动始终可平移。</p>
     <el-form class="shortcutList">
       <el-form-item v-for="field in canvasShortcutFields" :key="`${field.id}:${resetKey}`" class="shortcutItem" :error="issues[field.id]">
         <div class="shortcutRow">
@@ -41,7 +41,7 @@
       </el-form-item>
       <div class="gestureRow"><span>触摸板缩放</span><span class="gestureValue"><icon-hand-two-fingers :size="16" />双指捏合</span></div>
       <div class="gestureRow"><span>触摸板双指滑动</span><span class="gestureValue"><icon-hand-two-fingers :size="16" />跟随滚轮配置</span></div>
-      <div class="gestureRow"><span>鼠标平移</span><span class="gestureValue"><icon-mouse :size="16" />中键拖动；无按键平移时也可左键拖动空白处</span></div>
+      <div class="gestureRow"><span>鼠标平移</span><span class="gestureValue"><icon-mouse :size="16" />中键拖动；抓手工具或按住 Space 后左键拖动</span></div>
     </el-form>
   </section>
 </template>
@@ -62,8 +62,8 @@ const shortcutDescriptions: Partial<Record<CanvasShortcutAction, string>> = {
   copyOnDrag: "按住并拖动节点",
   duplicateOnDrag: "按住并拖动节点",
   zoom: "按配置滚动鼠标滚轮",
-  pan: "拖动空白处平移画布；中键始终可用",
-  selection: "按住当前快捷键（默认 Shift）并左键拖动空白处框选",
+  pan: "按住 Space 临时平移画布；中键始终可用",
+  selection: "移动工具下左键拖动空白处框选；默认无需额外按键",
   multiSelection: "左键点击追加或取消选择",
 };
 
