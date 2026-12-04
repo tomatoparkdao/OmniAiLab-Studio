@@ -15,12 +15,18 @@ const targets = readdirSync(buildDir, { withFileTypes: true })
   .filter(path => existsSync(path));
 if (targets.length !== 1) throw new Error(`应用目录中的 Bun 运行时数量应为 1，实际为 ${targets.length}：${buildDir}`);
 
-// Windows toast notifications load this separate brand asset from PATHS.RESOURCES_FOLDER; keep public app.ico unchanged.
+// The public app.ico is generated from build.win.icon; this separate asset serves Windows toast identity.
 const notificationIconSource = resolve(import.meta.dirname, "../../../branding/desktop-icon-v2.ico");
 if (!existsSync(notificationIconSource)) throw new Error(`缺少 Omniflow 通知图标：${notificationIconSource}`);
 const resourcesDir = join(dirname(dirname(targets[0]!)), "Resources");
 mkdirSync(resourcesDir, { recursive: true });
 copyFileSync(notificationIconSource, join(resourcesDir, "desktop-icon-v2.ico"));
+const versionPath = join(resourcesDir, "version.json");
+if (!existsSync(versionPath)) throw new Error(`缺少桌面版本元数据：${versionPath}`);
+const versionInfo = await file(versionPath).json() as Record<string, unknown>;
+if (versionInfo.displayName !== "Omniflow") {
+  await Bun.write(versionPath, JSON.stringify({ ...versionInfo, displayName: "Omniflow" }));
+}
 
 const runtime = prepareRuntime();
 const source = join(process.env.HUTCH_HOME ?? join(homedir(), ".hutch"), runtime.toolchainRelativeRoot, "bun.exe");

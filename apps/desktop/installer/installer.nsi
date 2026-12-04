@@ -116,7 +116,7 @@ FunctionEnd
 Function logInstallFailure
   ; ACT: 只保留最近一次失败，静默安装也能据此排查；日志写入失败不改变安装结果。
   ClearErrors
-  FileOpen $3 "$TEMP\toonflowInstall.log" w
+  FileOpen $3 "$TEMP\omniflowInstall.log" w
   ${IfNot} ${Errors}
     FileWriteUTF16LE /BOM $3 "Omniflow ${appVersion} ${appArch}$\r$\n失败步骤：$installStep$\r$\n安装目录：$INSTDIR$\r$\n$installDetail$\r$\n"
     FileClose $3
@@ -254,8 +254,8 @@ installApp:
   WriteRegStr HKCU "${uninstallKey}" "UninstallString" '$\"$INSTDIR\UninstallNSIS.exe$\"'
   WriteRegStr HKCU "${uninstallKey}" "QuietUninstallString" '$\"$INSTDIR\UninstallNSIS.exe$\" /S'
   IfErrors installFailed
-  StrCpy $installStep "注册 toonflow:// 协议"
-  WriteRegStr HKCU "Software\Classes\toonflow" "" "URL:Toonflow Protocol"
+  StrCpy $installStep "注册 Omniflow 应用链接"
+  WriteRegStr HKCU "Software\Classes\toonflow" "" "URL:Omniflow Protocol"
   WriteRegStr HKCU "Software\Classes\toonflow" "URL Protocol" ""
   WriteRegStr HKCU "Software\Classes\toonflow\DefaultIcon" "" '$\"$INSTDIR\app\Resources\app.ico$\",0'
   WriteRegStr HKCU "Software\Classes\toonflow\shell\open\command" "" '$\"$INSTDIR\app\Resources\app\protocolLauncher.exe$\" $\"%1$\"'
@@ -272,7 +272,7 @@ installFailed:
   DetailPrint "安装未完成，失败步骤：$installStep"
   DetailPrint "$installDetail"
   Call logInstallFailure
-  MessageBox MB_OK|MB_ICONSTOP "安装未完成。$\r$\n失败步骤：$installStep$\r$\n安装目录：$INSTDIR$\r$\n$installDetail$\r$\n$\r$\n请确认目录可写并关闭 Omniflow 后重试。$\r$\n诊断日志：$TEMP\toonflowInstall.log" /SD IDOK
+  MessageBox MB_OK|MB_ICONSTOP "安装未完成。$\r$\n失败步骤：$installStep$\r$\n安装目录：$INSTDIR$\r$\n$installDetail$\r$\n$\r$\n请确认目录可写并关闭 Omniflow 后重试。$\r$\n诊断日志：$TEMP\omniflowInstall.log" /SD IDOK
   SetErrorLevel 2
   Abort
 installDone:

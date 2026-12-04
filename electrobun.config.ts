@@ -59,7 +59,7 @@ export default {
     buildFolder: "build/desktop/app",
     artifactFolder: `build/desktop/artifacts${desktopTarget ? `/${desktopTarget}` : ""}`,
     win: {
-      icon: "packages/assets/logo.ico",
+      icon: "branding/desktop-icon-v2.ico",
       autoGrantPermissions: ["microphone", "notifications"],
     },
     mac: {
