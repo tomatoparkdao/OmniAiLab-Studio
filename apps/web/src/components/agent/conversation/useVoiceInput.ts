@@ -8,7 +8,6 @@ export default function useVoiceInput(options: {
   getSender: () => xSender | undefined;
   active: () => boolean;
   disabled: () => boolean;
-  locked: () => boolean;
   onStart: () => void;
 }) {
   const voiceSupported = isBrowserAsrSupported();
@@ -25,7 +24,6 @@ export default function useVoiceInput(options: {
     ? "当前浏览器不支持原生语音识别"
     : voiceBusy.value ? "结束语音输入，把识别结果写入输入框" : "点击开始语音输入，再次点击结束并写入输入框");
   let voiceAsr: ReturnType<typeof createBrowserAsr> | undefined;
-  let voicePress: { pointerId: number; x: number; y: number; timer: number } | undefined;
   let voiceFinalText = "";
   let meterRun = 0;
   let meterFrame = 0;
@@ -90,31 +88,7 @@ export default function useVoiceInput(options: {
     }
   }
 
-  function clearVoicePress() {
-    if (voicePress) window.clearTimeout(voicePress.timer);
-    voicePress = undefined;
-  }
-
-  // 点按（无按住说话）后补一次开始：长按路径已在 startVoiceInput 里起过识别，这里自动跳过。
-  function clickStartVoice() {
-    if (!voiceBusy.value) startVoiceInput();
-  }
-
-  function armVoiceInput(event: PointerEvent) {
-    if (event.button !== 0 || !event.isPrimary || options.locked() || !options.active() || options.getSender()?.chatEditor.isComposition ||
-      (event.target instanceof Element && event.target.closest("[data-agent-mention]"))) return;
-    clearVoicePress();
-    // 按下不立即开麦：先挂按住计时器，长按 450ms 才进入按住说话模式。
-    // 若用户在计时器触发前松手，pointerup 会把这次按下当作“点一下”处理。
-    voicePress = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, timer: window.setTimeout(startVoiceInput, 450) };
-  }
-
-  function moveVoicePress(event: PointerEvent) {
-    if (voicePress?.pointerId === event.pointerId && !voiceActive.value && Math.hypot(event.clientX - voicePress.x, event.clientY - voicePress.y) > 8) clearVoicePress();
-  }
-
   function stopVoiceInput() {
-    clearVoicePress();
     stopVoiceMeter();
     try {
       voiceAsr?.stop();
@@ -122,18 +96,6 @@ export default function useVoiceInput(options: {
       cancelVoiceInput();
       ElMessage.warning(error instanceof Error ? error.message : "无法结束语音识别");
     }
-  }
-
-  function releaseVoicePress(event: PointerEvent) {
-    if (voicePress?.pointerId !== event.pointerId) return;
-    window.clearTimeout(voicePress.timer);
-    voicePress = undefined;
-    // 长按还没生效就松手＝普通点按，按“点一下开始”处理，不能直接结束。
-    if (!voiceBusy.value) {
-      clickStartVoice();
-      return;
-    }
-    stopVoiceInput();
   }
 
   // 麦克风按钮的唯一入口。语义固定为：点一下开始 → 再点一下结束并把文字写进输入框。
@@ -146,7 +108,6 @@ export default function useVoiceInput(options: {
     if (event instanceof KeyboardEvent && event.key !== "Escape") return;
     if (event?.type === "visibilitychange" && !document.hidden) return;
     if (event instanceof KeyboardEvent && voiceBusy.value) event.preventDefault();
-    clearVoicePress();
     stopVoiceMeter();
     const asr = voiceAsr;
     voiceAsr = undefined;
@@ -166,7 +127,6 @@ export default function useVoiceInput(options: {
     // 不能看 options.locked()：锁定条件里含 voiceActive，等于自己把自己挡住，第二次点就再也起不来。
     if (!instance || !options.active() || options.disabled() || instance.chatEditor.isComposition || voiceBusy.value) return;
     if (!voiceSupported) {
-      clearVoicePress();
       ElMessage.warning("当前浏览器或 WebView 不支持原生语音识别，无法使用语音输入，请改用文字输入。");
       return;
     }
@@ -217,7 +177,6 @@ export default function useVoiceInput(options: {
     // 用户点击“结束”后，最后一次临时结果可能还没转成 final，退回用界面上看到的完整文本。
     const spoken = (text || voiceText.value).trim();
     stopVoiceMeter();
-    clearVoicePress();
     voiceState.value = "stopping";
     try {
       asr.destroy();
@@ -252,21 +211,17 @@ export default function useVoiceInput(options: {
   watch([options.active, options.disabled], ([active, disabled]) => {
     if (!active || disabled) cancelVoiceInput();
   }, { flush: "sync" });
-  window.addEventListener("pointermove", moveVoicePress, true);
-  window.addEventListener("pointerup", releaseVoicePress, true);
   window.addEventListener("pointercancel", cancelVoiceInput, true);
   window.addEventListener("blur", cancelVoiceInput);
   window.addEventListener("keydown", cancelVoiceInput);
   document.addEventListener("visibilitychange", cancelVoiceInput);
   onScopeDispose(() => {
     cancelVoiceInput();
-    window.removeEventListener("pointermove", moveVoicePress, true);
-    window.removeEventListener("pointerup", releaseVoicePress, true);
     window.removeEventListener("pointercancel", cancelVoiceInput, true);
     window.removeEventListener("blur", cancelVoiceInput);
     window.removeEventListener("keydown", cancelVoiceInput);
     document.removeEventListener("visibilitychange", cancelVoiceInput);
   });
 
-  return { voiceSupported, voiceState, voiceText, voiceActive, voiceBusy, voiceButtonLabel, voiceLevel, armVoiceInput, toggleVoiceInput, startVoiceInput, stopVoiceInput, clearVoicePress, cancelVoiceInput };
+  return { voiceSupported, voiceState, voiceText, voiceActive, voiceBusy, voiceButtonLabel, voiceLevel, toggleVoiceInput, startVoiceInput, stopVoiceInput, cancelVoiceInput };
 }

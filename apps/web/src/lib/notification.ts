@@ -2,6 +2,7 @@ import axios from "axios";
 import type { DesktopRuntime } from "@toonflow/server/desktop";
 import { generalSettings } from "@/stores/settings";
 import { actualPlatform } from "./platform";
+import desktopNotificationIcon from "../../../../branding/desktop-icon-v2.ico?inline";
 
 export function getNotificationPermission(): NotificationPermission | "unsupported" | "insecure" {
   if (actualPlatform.isDesktop) return "granted";
@@ -27,5 +28,5 @@ export async function showNotification(options: Parameters<DesktopRuntime["showN
     return;
   }
   if (getNotificationPermission() !== "granted") return;
-  new Notification(options.title, { body: options.body, silent: options.silent });
+  new Notification(options.title, { body: options.body, silent: options.silent, icon: desktopNotificationIcon });
 }

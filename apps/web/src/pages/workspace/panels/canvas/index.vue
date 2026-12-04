@@ -44,7 +44,7 @@
       :panOnDrag="panOnDrag"
       :panOnScrollMode="PanOnScrollMode.Free"
       :delete-key-code="null"
-      :selectionKeyCode="active && !settingsVisible && !handMode && (selectMode || !touchInput && selectionKeyPressed)"
+      :selectionKeyCode="selectionOnDrag"
       :selectionMode="SelectionMode.Partial"
       :multi-selection-key-code="null"
       :zoomActivationKeyCode="zoomKeyPressed ? true : null"
@@ -252,8 +252,14 @@ const handMode = computed(() => props.active && !props.settingsVisible && (selec
 const selectMode = computed(() => selectedTool.value === "select");
 // ACT: pointerover 先于 pointerdown 单独派发，Vue Flow 在按下前已拿到新的拖动配置；触屏单指默认平移画布。
 const touchInput = ref(isMobile);
+const selectionOnDrag = computed(() => props.active && !props.settingsVisible && (selectMode.value || !touchInput.value && selectionKeyPressed.value
+  && (!handMode.value || !getShortcutBindings(generalSettings.value.canvasShortcuts.selection).includes("None"))));
 // ACT: 框选工具下单指用于框选，Vue Flow 会拒绝触摸平移和双指缩放；需要缩放时切回移动工具。
-const panOnDrag = computed(() => handMode.value || (touchInput.value && !selectMode.value) ? true : !selectMode.value && defaultDragPan.value ? [0, 1] : [1]);
+const panOnDrag = computed(() => {
+  if (selectionOnDrag.value) return [1];
+  if (handMode.value || (touchInput.value && !selectMode.value)) return true;
+  return !selectMode.value && defaultDragPan.value ? [0, 1] : [1];
+});
 let pointerPosition: XYPosition | undefined;
 const pressedCodes = new Set<string>();
 let gestureScale: number | undefined;

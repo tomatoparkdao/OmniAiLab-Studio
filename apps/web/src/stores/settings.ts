@@ -73,13 +73,33 @@ export const generalSettings = computed(() => {
   const general = raw && typeof raw === "object" && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
   const shortcuts = general.canvasShortcuts && typeof general.canvasShortcuts === "object" && !Array.isArray(general.canvasShortcuts)
     ? general.canvasShortcuts as Record<string, unknown> : {};
+  // v2.0.7 defaults persisted as a pair; migrate only that exact pair so unrelated custom bindings remain untouched.
+  const legacyCanvasShortcutDefaults = normalizeShortcut(typeof shortcuts.pan === "string" ? shortcuts.pan : "") === "Space"
+    && normalizeShortcut(typeof shortcuts.selection === "string" ? shortcuts.selection : "") === "None";
   const savedBindings = new Map(canvasShortcutFields.flatMap(field => {
-    const value = shortcuts[field.id];
+    const value = legacyCanvasShortcutDefaults && (field.id === "pan" || field.id === "selection") ? undefined : shortcuts[field.id];
     let binding = typeof value === "string" ? normalizeShortcut(value) : undefined;
     // 旧版本只给删除绑定 Backspace；迁移后同时支持 Windows 键盘上的 Delete/Del。
     if (field.id === "delete" && binding === "Backspace") binding = defaultCanvasShortcuts.delete;
     return binding !== undefined && isShortcutAllowed(field, binding) ? [[field.id, binding] as const] : [];
   }));
+  const canvasShortcuts = Object.fromEntries(canvasShortcutFields.map(field => {
+    if (savedBindings.has(field.id)) return [field.id, savedBindings.get(field.id)];
+    const binding = defaultCanvasShortcuts[field.id];
+    const conflicts = canvasShortcutFields.some(other => other.id !== field.id && other.gesture === field.gesture
+      && !((field.id === "pan" && other.id === "selection") || (field.id === "selection" && other.id === "pan"))
+      && getShortcutBindings(savedBindings.get(other.id) ?? "").some(value => getShortcutBindings(binding).includes(value)));
+    return [field.id, conflicts ? "" : binding];
+  })) as CanvasShortcuts;
+  const panBindings = getShortcutBindings(canvasShortcuts.pan);
+  const selectionBindings = getShortcutBindings(canvasShortcuts.selection);
+  const conflictingBindings = new Set(panBindings.filter(binding => selectionBindings.includes(binding)));
+  if (conflictingBindings.size) {
+    const resolvedSelection = selectionBindings.filter(binding => !conflictingBindings.has(binding));
+    canvasShortcuts.selection = resolvedSelection.length ? resolvedSelection.join(" / ") : defaultCanvasShortcuts.selection;
+    const resolvedPan = panBindings.filter(binding => !getShortcutBindings(canvasShortcuts.selection).includes(binding));
+    canvasShortcuts.pan = resolvedPan.length ? resolvedPan.join(" / ") : defaultCanvasShortcuts.pan;
+  }
   return {
     nodeMenu: normalizeNodeMenu(general.nodeMenu),
     agentNotificationsEnabled: general.agentNotificationsEnabled !== false,
@@ -89,13 +109,7 @@ export const generalSettings = computed(() => {
     canvasEdgeAnimationEnabled: general.canvasEdgeAnimationEnabled !== false,
     canvasEdgeColorMode: general.canvasEdgeColorMode === "none" || general.canvasEdgeColorMode === "custom" ? general.canvasEdgeColorMode : "theme",
     canvasEdgeColor: typeof general.canvasEdgeColor === "string" && /^#[\da-f]{6}$/i.test(general.canvasEdgeColor) ? general.canvasEdgeColor : defaultUiSettings.primaryColor,
-    canvasShortcuts: Object.fromEntries(canvasShortcutFields.map(field => {
-      if (savedBindings.has(field.id)) return [field.id, savedBindings.get(field.id)];
-      const binding = defaultCanvasShortcuts[field.id];
-      const conflicts = canvasShortcutFields.some(other => other.gesture === field.gesture
-        && getShortcutBindings(savedBindings.get(other.id) ?? "").some(value => getShortcutBindings(binding).includes(value)));
-      return [field.id, conflicts ? "" : binding];
-    })) as CanvasShortcuts,
+    canvasShortcuts,
   };
 });
 

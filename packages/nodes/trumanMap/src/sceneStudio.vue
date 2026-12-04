@@ -333,6 +333,7 @@
 </template>
 
 <script setup lang="ts">
+import desktopNotificationIcon from "../../../../branding/desktop-icon-v2.ico?inline";
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue";
 import { ElButton, ElCheckbox, ElIcon, ElPopover, ElProgress, ElSlider, ElSwitch } from "element-plus";
 import { markMessages, t, translate } from "@toonflow/i18n/vue";
@@ -4036,7 +4037,7 @@ async function runNextQueued() {
 }
 function notifyDone() {
   if (!window.document.hidden || typeof Notification === "undefined" || Notification.permission !== "granted") return;
-  try { new Notification("Toonflow", { body: "Agent 已完成回复" }); }
+  try { new Notification("Omniflow", { body: "Agent 已完成回复", icon: desktopNotificationIcon }); }
   catch { /* 有的环境只允许 Service Worker 发通知 */ }
 }
 function formatFileSize(bytes: number) {

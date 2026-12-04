@@ -447,7 +447,7 @@ async function start() {
       openUrl,
       async showNotification(options) {
         if (process.platform === "win32") {
-          await showWindowsNotification(`${identifier}.${channel}`, resolve(PATHS.RESOURCES_FOLDER, "app.ico"), options);
+          await showWindowsNotification(`${identifier}.${channel}`, resolve(PATHS.RESOURCES_FOLDER, "desktop-icon-v2.ico"), options);
         } else if (process.platform === "darwin") {
           // ACT: 运行时 bun 在 .app 外，SDK 原生通知会因 UNUserNotificationCenter 断言导致进程崩溃；改用 osascript，通知来源显示为脚本编辑器。
           const sound = options.silent ? "" : " sound name \"default\"";

@@ -25,7 +25,7 @@
       @keydown.up.prevent="setSenderHeight((sender?.chatElement.rollBox.clientHeight ?? 44) + 16)"
       @keydown.down.prevent="setSenderHeight((sender?.chatElement.rollBox.clientHeight ?? 44) - 16)" />
     <attachmentList v-if="draftAttachments.length" class="draftAttachments" :attachments="draftAttachments" :directory="directory" removable restorable :disabled="locked" @remove="draftAttachments.splice($event, 1)" @restore="restoreTextAttachment" />
-    <div class="senderInput" @pointerdown.capture="armVoiceInput" @contextmenu="voiceActive && $event.preventDefault()" @dragstart="voiceActive && $event.preventDefault()">
+    <div class="senderInput" @contextmenu="voiceActive && $event.preventDefault()" @dragstart="voiceActive && $event.preventDefault()">
       <div ref="senderElement" class="senderEditor" @input="updateCommandQuery" @compositionend="updateCommandQuery" @keydown.capture="handleSenderKeydown"></div>
       <div v-if="voiceActive" class="voiceOverlay" role="status" aria-live="polite">
         <div class="voiceFeedback">
@@ -116,13 +116,12 @@ const sendTitle = computed(() => running.value ? "排队发送，本轮完成后
 const placeholder = computed(() => {
   if (running.value) return translate("输入文字，Enter 排队，Ctrl/Cmd + Enter 引导…");
   if (props.commandsEnabled && props.planActive) return translate("描述任务以生成计划…");
-  return voiceSupported ? translate("输入消息，点击语音输入，@ 提及节点输出或全局素材…") : translate("输入消息，@ 提及节点输出或全局素材…");
+  return translate("输入消息，@ 提及节点输出或全局素材…");
 });
-const { voiceSupported, voiceState, voiceText, voiceActive, voiceBusy, voiceButtonLabel, voiceLevel, armVoiceInput, toggleVoiceInput, clearVoicePress, cancelVoiceInput } = useVoiceInput({
+const { voiceSupported, voiceState, voiceText, voiceActive, voiceBusy, voiceButtonLabel, voiceLevel, toggleVoiceInput, cancelVoiceInput } = useVoiceInput({
   getSender: () => sender,
   active: () => props.active,
   disabled: () => props.disabled,
-  locked: () => locked.value,
   onStart() {
     mentionQuery.value = undefined;
     skillQuery.value = undefined;
@@ -342,7 +341,6 @@ async function restoreEditingDraft() {
 
 async function cancelEdit() {
   if (running.value || props.submitting || props.deletingId !== undefined || voiceActive.value) return;
-  clearVoicePress();
   await restoreEditingDraft();
 }
 
