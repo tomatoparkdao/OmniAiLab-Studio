@@ -13,7 +13,7 @@ const projectDir = realpathSync(resolve(import.meta.dirname, "../../.."));
 process.chdir(projectDir);
 const nsisDir = resolve("build/desktop/nsis");
 const artifactDir = resolve(desktopConfig.build.artifactFolder);
-const outputDir = resolve("..", "Omniflow安装包");
+const outputDir = resolve(process.env.OMNIFLOW_INSTALLER_OUTPUT_DIR ?? "..\\Omniflow安装包");
 const installerName = `Omniflow-${desktopConfig.app.version}-Setup.exe`;
 const outputFile = join(outputDir, installerName);
 const installerDir = resolve("apps/desktop/installer");

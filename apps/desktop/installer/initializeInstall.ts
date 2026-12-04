@@ -18,6 +18,8 @@ if (typeof identifier !== "string" || typeof name !== "string" || channel !== "s
 
 // 客户安装包不连接 Toonflow 官方更新源；未来 Omniflow 更新源启用后再由发行流程显式设置。
 versionInfo.baseUrl = "";
+// Electrobun 的稳定归档仍保留兼容字段 name=toonflow；安装后的展示名称单独固定为 Omniflow。
+versionInfo.displayName = "Omniflow";
 writeAtomicSync(versionPath, JSON.stringify(versionInfo));
 
 // ACT: 系统注册由 NSIS 负责；补齐 Electrobun 的记录，避免首次启动再次调用 PowerShell。
